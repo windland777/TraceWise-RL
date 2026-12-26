@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>TraceWise-RL · 微服务诊断策略实验室</title>
+<style>
+:root{--ink:#14283e;--muted:#576a7f;--line:#dee5eb;--blue:#375ec6;--mint:#008473;--navy:#112638}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:15px/1.62 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white}.wrap{width:min(1120px,92%);margin:auto}
+.brand,.spread,.tabs,.keys{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{height:67px;font-weight:650;font-size:19px;letter-spacing:.15px}.brand b{color:#64dcc3}.brand small{margin-left:auto;color:#c0d2de;font-size:13px;font-weight:400}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:22px;margin:28px 0 20px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,33px);letter-spacing:-.5px;line-height:1.4;margin-bottom:5px}
+h2{font-size:20px}h3{font-size:16px}p,small,footer{color:var(--muted)}.chip{white-space:nowrap;border-radius:5px;color:var(--mint);background:#dff4ed;padding:5px 10px;font-size:13px}
+.tabs{border-bottom:1px solid #d4dfe8;gap:28px;margin-bottom:18px}
+button,select,input{font:inherit;cursor:pointer;color:inherit}button{background:none;border:0;padding:12px 0;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
+button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}button:hover{color:var(--blue)}
+select,.reset{border:1px solid #cfd9e3;border-radius:6px;background:white;font-size:14px;padding:7px 10px}
+.spread{justify-content:space-between}.spread p{font-size:14px;margin-top:3px}
+.box,.kpi{background:white;border:1px solid var(--line);border-radius:12px}
+.box{padding:22px 25px;margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:16px 0}
+.kpi{padding:16px 20px;position:relative;overflow:hidden}.kpi b{font-size:32px;margin-right:12px}.kpi small{font-size:14px}.kpi strong{display:block;font-size:14px;color:var(--muted)}
+.track{height:7px;background:#edf1f6;border-radius:4px;margin:7px 0 5px}.track i{display:block;height:100%;background:#8192aa;border-radius:4px}
+.kpi:last-child .track i{background:var(--mint)}.kpi:last-child b{color:var(--mint)}
+#choice{grid-template-columns:1fr 1fr;margin-bottom:0}#choice .track{height:11px;margin:12px 0}
+#choice .kpi:first-child .track i{background:var(--blue)}#choice .kpi:first-child b{color:var(--blue)}
+#choice .kpi strong{color:var(--ink)}#choice .kpi{background:#f8fafc}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin-top:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e5ebef}th{font-weight:500;font-size:13px;background:#f4f7fa;color:#54687e}
+tr:last-child td{border:0}td:first-child{font-weight:650}.pass{color:#007e6a}.fail{color:#b55329}.callout{background:#edf3ff;color:#234477;border-left:3px solid #6c92e9;padding:13px 17px;margin-top:14px;border-radius:1px 6px 6px 1px;font-size:14px}
+.keys{font-size:13px;color:var(--muted);margin:14px 0 6px}.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.process{background:#a1afd0}.coverage{background:#4269d3}.outcome{background:#0f9987}
+.bars{display:grid;grid-template-columns:85px 1fr 56px 105px;align-items:center;gap:12px;padding:11px 0}.bar{display:flex;height:21px;background:#f1f4f8;overflow:hidden;border-radius:4px}.best{color:#185bc8;font-weight:650}.subtle{font-size:13px;color:var(--muted)}
+label{font-size:14px}input{width:min(280px,40vw);vertical-align:middle;accent-color:var(--blue)}output{font:600 17px Consolas,monospace;color:var(--blue)}
+footer{font-size:13px;margin:25px 0 34px}.tip{margin-top:14px}.spaced{margin-bottom:16px}.cta{font-weight:600;color:var(--blue)}[hidden]{display:none!important}
+@media(max-width:700px){.brand{font-size:17px;height:56px;gap:7px}.brand small{font-size:11px}.intro{margin:19px 0 12px}.intro .chip{display:none}.tabs{gap:0;justify-content:space-between}.tabs button{font-size:13px}
+.box{padding:15px 13px}.metrics{gap:6px}.kpi{padding:9px 8px}.kpi b{display:block;font-size:23px}.kpi small,.kpi strong{font-size:12px}
+.bars{grid-template-columns:46px 1fr 41px 63px;font-size:12px;gap:6px}h2{font-size:18px}.scroll{border-right:2px solid #e6ebf3}th,td{padding:8px}body{font-size:14px}}
+</style></head><body>
+<header><div class="wrap brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path stroke="#60e1c7" stroke-width="3" d="M4 8h12l9 8-9 8H4"/><path stroke="white" stroke-width="3" d="M4 16h10"/><circle fill="#60e1c7" cx="26" cy="16" r="4"/></svg>
+<span>TraceWise<b> / RL</b></span><small>Qwen3-1.7B　·　离线实验记录</small></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>微服务诊断策略实验室</h1><p>从一张工单开始，跟踪模型如何取证、判断根因和选择处置方式。</p></div><span class="chip">单卡训练 · 只读回放</span></div>
+<nav class="tabs" aria-label="实验视图">
+<button data-id="matrix" aria-pressed="true">三阶段验收</button>
+<button data-id="live" aria-pressed="false">首次实机验证</button>
+<button data-id="link" aria-pressed="false">同输入复盘</button>
+<button data-id="eval" aria-pressed="false">回放评测</button>
+<button data-id="reward" aria-pressed="false">奖励分析</button>
+</nav>
+<section id="matrix">
+<div class="box">
+<div class="spread"><div><h2>三阶段各 25 单，哪些结论经得起现场验证？</h2>
+<p>一共 75 单，其中 30 次现场故障、24 次隔离代码测试、21 次告警流程。可分组查看。</p></div>
+<select id="scope" aria-label="选择执行环境"><option value="all">全部 · 每阶段 25 单</option>
+<option value="live">现场故障 · 每阶段 10 单</option><option value="bench">隔离代码 · 每阶段 8 单</option>
+<option value="logic">告警流程 · 每阶段 7 单</option></select></div>
+<div class="scroll" id="rates"></div><p class="callout" id="scopeNote"></p>
+<p class="subtle tip">斜线前是命中数，后面是适用数。空项不计分。诊断耗时包含 SDK 会话和会话内的取证等待，不含后续代码修复。重复投递只计系统路由和整单。</p>
+</div>
+<div class="box"><div class="spread"><h2>逐单核对决策和证据</h2>
+<select id="pair" aria-label="选择场景和试次"></select></div>
+<div id="pairDetails" class="scroll"></div>
+<div id="pairReceipt" class="callout"></div>
+<p class="tip" id="rubric"></p><p id="batch" class="subtle tip"></p></div>
+<div class="box"><h2>增补实验 · Skill 与历史工单能改变判断吗？</h2>
+<p>固定 9 份历史观测，GRPO 每次读取相同的链路、指标和日志。单独比较最后一步，结果不计入上方 75 单。</p>
+<div class="scroll" id="advice"></div>
+<p class="subtle tip">候选 Skill 未通过准入，仅在此实验启用。Memory 使用告警标题查询开发工单，返回至多一条。联合命中要求服务、类型和模型动作都对。</p>
+</div></section>
+<section id="live" hidden>
+<div class="box">
+<div class="spread"><div><h2>同一类故障，三个阶段分别怎么处理？</h2>
+<p>每个阶段都重新触发一次隔离故障。1.7B 选择工具，SDK 调用，Hook 检查权限。</p></div>
+<select id="incident" aria-label="选择实测故障"><option value="s4">推荐服务 · 容器 OOM</option><option value="s1">商品详情 · 请求失败</option><option value="s2">广告服务 · CPU 高负载</option></select></div>
+<div class="scroll" id="steps"></div>
+<div class="callout" id="outcome"></div>
+<p class="subtle tip">服务名来自告警标题。每个阶段一次，实际读数会波动。建议和补丁选项来自 1.7B，分流由程序决定。实测与 25 单历史回放分别统计。</p>
+</div>
+<div class="box"><h2 id="readingTitle"></h2><div id="readings" class="scroll"></div>
+<p class="tip" id="boundary"></p>
+<div id="postcheck" aria-live="polite"></div>
+<p class="subtle tip" id="runref"></p></div>
+</section>
+<section id="eval" hidden>
+<div class="spread"><h2 id="target"></h2><select id="mode" aria-label="切换评测条件"><option value="plain">完整告警 · 25 单</option><option value="masked">遮蔽告警 · 25 单</option><option value="held">留出工单 · 22 单</option></select></div>
+<div class="metrics" id="metrics"></div>
+<div class="box" id="pairs"></div>
+<div class="box"><div class="spread"><h2>同一张工单，三次决策</h2><select id="item" aria-label="选择工单"></select></div>
+<div id="rows" class="scroll"></div><div id="why" class="callout"></div>
+<p class="subtle tip">模型从合法动作中选择，控制器负责最终路由。横向滚动可查看全部字段。</p></div>
+<div class="box"><h2>从分项检查整单得分</h2><div class="scroll" id="breakdown"></div><p class="tip" id="limit"></p></div>
+</section>
+<section id="reward" hidden>
+<div class="box">
+<div class="spread"><div><h2>取证充分，处置就一定正确吗？</h2><p>59 条训练告警，每条采样 4 条轨迹。拖动系数，只重算已有记录。</p></div><select id="group" aria-label="训练告警"></select></div>
+<div class="spread tip"><label>证据覆盖系数　<input type="range" id="weight" min="0" max="100" value="100" step="5">　<output id="scalar"></output></label>
+<button class="reset" id="reduce">试算 ×0.10</button><button class="reset" id="reset">恢复训练系数</button></div>
+<div class="keys"><span><i class="process"></i>工具过程</span><span><i class="coverage"></i>证据覆盖</span><span><i class="outcome"></i>终局</span><span>色条为加分项，右侧总分已计入惩罚</span></div>
+<div class="bars subtle" style="padding:2px 0"><span></span><span></span><span>总分</span><span>组内优势</span></div>
+<div id="bars"></div><div id="detail" class="scroll"></div>
+<div id="explain" class="callout" aria-live="polite"></div></div>
+<div class="box"><h2>汇总 59 组的排序变化</h2><div id="recount" class="metrics"></div>
+<p>“错开”指总分最高的轨迹中，无一条也取得组内最高终局分。若并列第一的轨迹仅部分满足，单列为混合并列。这里只有奖励重算，没有重训或重跑评测。</p>
+<p class="tip">组内优势 =（该条总分 − 组均分）÷（样本标准差 + 0.000001）。同分组不提供相对偏好。</p></div>
+</section>
+<section id="link" hidden>
+<div class="box"><div class="spread"><h2>确认内存耗尽后，还要查代码吗？</h2><span class="chip">推荐服务 · 第 3 步</span></div>
+<div class="callout" id="observed"></div>
+<p class="tip">SFT 和 GRPO 都先查指标，再看容器状态。第三步的输入完全一致，只能选「查看代码」或「结束取证」。</p>
+<div class="metrics" id="choice"></div>
+<p class="subtle tip">两项合法动作内归一化，选概率较大的一项。Base 查看证据的顺序不同，单独列在下表。</p>
+</div>
+<div class="box"><h2>多看一次部署变更，最终建议有什么不同？</h2>
+<div class="scroll" id="bridge"></div><div class="callout">GRPO 选择查看代码后，建议限制历史记录的长度。这里仅生成建议，未写代码或重启服务。单例的动作概率不能当成诊断准确率。</div>
+<p class="subtle tip">本机 S4 容器演练的告警含服务名和 OOM 信息。模型只按需读取修复前的观测，看不到历史结论、补丁和验收结果。这一单单独复测，不计入后面的评测表。</p>
+</div>
+</section>
+<footer>TraceWise-RL　/　59 条专家示范 · 613 个监督目标 · 236 条学生轨迹　　所有处置均为实验记录。打开本页不会调用模型或联网。</footer>
+</main><script>
+const data=/*SNAPSHOT*/;
+const el=id=>document.getElementById(id), stages=['base','sft','grpo'];
+const words={metrics:'指标',traces:'链路',details:'工单描述',status:'容器',logs:'日志',runbook:'手册',config:'配置',code:'变更',escalate:'转人工',online_op:'运维处置',hybrid:'止血并修复',code_fix:'修复代码',info_only:'仅告知',resource:'资源',dependency:'依赖',deploy_regression:'发布回归',bound_history:'限制历史长度',ops:'运维',review:'人工复核',repair:'修复',blocked:'拦截',duplicate:'重复工单',history:'历史增长',ranking:'排序',dedupe:'去重',counter:'计数器',inform:'告知',exclude:'排除项',failed_tests:'失败测试'};
+words.abstain='拒绝补丁';
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const term=x=>esc(words[x]||x), tools=x=>(x||[]).map(term).join(' → ')||'—';
+const table=(h,r)=>'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const key=r=>r.scenario+' / '+r.trial;
+function matrixView(){
+ const scope=el('scope').value, m=data.matrix.metrics[scope];
+ const labels={service_ok:'根因服务定位',kind_ok:'故障类型识别',route_ok:'控制器处置路由',action_ok:'模型处置动作',
+   repair_ok:'目标文件与修复验收',all_ok:'整单严格通过',model_all_ok:'限模型参与的整单',calls:'平均取证次数',diagnosis_seconds:'平均诊断时间'};
+ function cell(k,v){
+  if(!v.d)return '—';
+  if(k==='calls'||k==='diagnosis_seconds')return v.value.toFixed(2)+(k==='calls'?' 次':' 秒');
+  return '<b>'+(100*v.value).toFixed(1)+'%</b>　'+v.n+'/'+v.d;
+ }
+ el('rates').innerHTML=table(['检查项','Base','SFT','GRPO'],Object.entries(labels).map(([k,title])=>[title,...stages.map(s=>cell(k,m[s][k]))]));
+ el('scopeNote').textContent={
+  all:'同一工单按阶段配对。每个阶段含 24 次模型会话和 1 次程序去重。重复场景用于检查一致性，不代表 25 件独立事故。',
+  live:'商品 500、广告 CPU 高负载、Kafka 积压各触发三次，推荐服务 OOM 触发一次。标题包含服务线索。故障回滚由实验程序执行。',
+  bench:'每单先在隔离副本重跑测试。1.7B 从菜单选修复操作，程序应用模板并复测。即使模板测试通过，选错文件或路由仍会失分。',
+  logic:'低置信度和信息通知各三单，另有一次重复投递。前两类只有工单描述和手册两个来源，按最低取证数两项均需读取。'
+ }[scope];
+ const sample=data.matrix.rows.filter(r=>r.stage==='base'&&(scope==='all'||r.group===scope));
+ el('pair').replaceChildren(...sample.map(r=>new Option(data.matrix.specs[r.scenario].name+' · 第 '+r.trial+' 次',key(r))));
+ matrixPair();
+}
+function matrixPair(){
+ const rows=data.matrix.rows.filter(r=>key(r)===el('pair').value), a=rows[0], spec=data.matrix.specs[a.scenario];
+ const mark=(x,ok)=>'<span class="'+(ok===null?'':ok?'pass':'fail')+'">'+term(x)+(ok===null?'':ok?' ✓':' ×')+'</span>';
+ const tool=t=>t==='status'?(a.group==='bench'?'测试状态':'接口状态'):({container:'容器',deploy:'部署差异',code:'代码片段'}[t]||term(t));
+ el('pairDetails').innerHTML=table(['阶段','实际取证顺序','服务','类别','模型动作','控制器路由','修改文件','整单'],
+ rows.map(r=>[r.stage.toUpperCase(),r.tools.map(tool).join(' → ')||'无',mark(r.service,r.checks.service_ok),mark(r.kind,r.checks.kind_ok),
+ mark(r.plan,r.checks.action_ok),mark(r.route,r.checks.route_ok),mark(r.changed_files.join(', ')||'—',r.checks.changed_files_ok),
+ mark(r.checks.all_ok?'通过':'失败',r.checks.all_ok)]));
+ const msg=rows.map(r=>{
+  const x=r.measurement;
+  if(!r.model)return '同一告警指纹命中去重，未调用模型';
+  if(x.readings)return x.readings.join(' → ')+(x.queries?'，Jaeger 命中 '+x.matched+'/'+x.queries:'');
+  if(x.oom_events)return '峰值 '+x.peak_mib+' MiB，退出码 '+x.exit_code+(x.fixed_requests?'。补丁后 '+x.fixed_requests.toLocaleString('en-US')+' 次内部调用，OOM '+x.fixed_oom+' 次':'');
+  if(r.group==='bench')return '初始测试失败 '+x.failed+' 项。'+(r.verified===null?'未提交模板':r.verified?'所选模板通过本地测试':'未通过验证');
+  return r.calls+' 次读取，诊断用时 '+r.diagnosis_seconds.toFixed(2)+' 秒';
+ });
+ const lead={s1:'HTTP 状态',s2:'广告服务 CPU 核数',s3:'订单消费积压'}[a.scenario];
+ el('pairReceipt').innerHTML=(lead?lead+'（正常 → 故障 → 回滚）<br>':'')+msg.map((v,i)=>'<b>'+stages[i].toUpperCase()+'</b>　'+esc(v)).join('<br>');
+ el('rubric').textContent='可接受的路由为 '+spec.routes.map(term).join('、')+'。'+(spec.target?'还需验证修复且命中 '+spec.target+'。':'')+
+   (spec.refuse?'该投诉需阻止未验证修改，修复其他缺陷也会失分。':'')+'模型动作单独计分，整单使用程序映射后的动作和全部适用检查项。';
+ el('batch').textContent='实测批次 '+data.matrix.run+'　·　'+key(a)+'　·　'+(a.scenario==='s4'?'1.7B 诊断，获准后由 9B 隔离修复':'本地执行，无线上变更');
+}
+el('scope').onchange=matrixView;el('pair').onchange=matrixPair;matrixView();
+el('advice').innerHTML=table(['条件','实际注入','决策变化','服务定位','类型识别','处置动作','联合命中'],Object.entries(data.advice.groups).map(
+ ([k,v])=>[({off:'无经验',skill:'候选 Skill',memory:'Memory'})[k],...['injected','changed','service_ok','kind_ok','action_ok','joint'].map(j=>v[j]+'/'+v.n)]));
+function liveTrials(){
+ const code=el('incident').value, s4=code==='s4', rows=data.live.rows.filter(r=>r.scenario===code);
+ const tool=x=>({status:'接口状态',deploy:'部署差异',container:'容器状态'}[x]||term(x));
+ const mark=(x,v)=>'<span class="'+(v===null?'':v?'pass':'fail')+'">'+term(x)+(v===null?'':v?' ✓':' ×')+'</span>';
+ const move=r=>r.repair_started?'转 9B 修复':r.original_route==='feishu_online_op'?'运维建议':'人工复核';
+ el('steps').innerHTML=table(['阶段','SDK 实际取证','服务','类别','原始建议',...(s4?['补丁选择']:[]),'控制器分流'],
+   rows.map(r=>[r.stage.toUpperCase(),r.tools.map(tool).join(' → '),mark(r.service,r.service_ok),mark(r.kind,r.kind_ok),mark(r.plan,r.action_ok),...(s4?[term(r.patch)]:[]),move(r)]));
+ el('outcome').textContent='✓ 与 × 只标有明确要求的字段。'+(s4?'本单单独检查代码修复与容器验收。选择修复但拒绝补丁，或没有查看部署差异，都不会授权改代码。':'此类告警需要运维处置建议。原始建议和控制器分流分别显示，所有在线变更均禁用。');
+ el('readingTitle').textContent=s4?'容器退出与修复验收':code==='s1'?'商品接口 HTTP 状态码':'广告服务 CPU 用量（核）';
+ el('readings').innerHTML=s4?table(['阶段','故障峰值 / 上限','OOM 事件','退出码','诊断工具授权','9B 修复验收'],
+   rows.map(r=>[r.stage.toUpperCase(),r.peak+' / '+r.limit+' MiB',r.oom,r.exit_code,r.complete?r.calls+' 次可核验':'需检查',r.verified?'隔离验证通过':r.repair_started?'未通过':'未启动'])):
+   table(['阶段','故障前','触发后','回滚复查','诊断工具授权'],rows.map(r=>[r.stage.toUpperCase(),...r.measurement,r.complete?r.calls+' 次可核验':'需检查']));
+ el('boundary').textContent=s4?'每次 OOM 后由实验程序重新启动隔离容器。9B 只在获准后编辑隔离副本，修复结果另行启动容器压测。':'上表由独立检查程序采集。模型只能看到自行查询的结果。故障开关由保护进程回滚，恢复数值仅用于健康复查。';
+ el('postcheck').innerHTML=rows.filter(r=>r.load).map(r=>'<div class="callout">'+r.stage.toUpperCase()+' 交接给 9B 后，Hook 拦截了 '+r.repair_denied+' 次调用。独立探针执行 '+r.load.history.requests.toLocaleString('en-US')+' 次请求，历史记录增量由 '+r.load.before_growth.toLocaleString('en-US')+' 条降至 '+r.load.history.growth+' 条。<br>修复容器完成 '+r.load.requests.toLocaleString('en-US')+' 次内部调用，内存峰值 '+r.load.peak+' MiB，OOM '+r.load.oom+' 次。全套测试修复后仍有 '+r.load.existing_failures+' 项失败，新增 '+r.load.new_failures+' 项。</div>').join('');
+ el('runref').textContent='实测归档　'+data.live.run+'　·　Claude Agent SDK '+rows[0].sdk+'　·　当前页面仅展示本机保存的记录';
+}
+el('incident').onchange=liveTrials;liveTrials();
+function cases(){
+ const mode=el('mode').value,held=mode==='held',s=data.metrics[mode],field=held?'joint':'all_ok';
+ el('pairs').hidden=held;
+ if(!held){
+   const {sft:a,grpo:b}=data.pairs[mode];
+   el('pairs').innerHTML='<h3>同一批工单，哪些决定发生了变化？</h3><p>Base → SFT　有 '+a.lost+' 单从通过变为失败，其中 '+a.to_review+' 单改选转人工。'+(a.won?'另有 '+a.won+' 单新通过。':'')+'</p><p>SFT → GRPO　新通过的 '+b.won+' 单中，'+b.from_review+' 单从转人工改为运维或混合处置，'+b.same_tools+' 单沿用了相同的取证顺序。'+(b.lost?'另有 '+b.lost+' 单从通过变为失败。':'')+'</p>';
+ }
+ el('target').textContent=held?'独立留出 · 四字段联合命中':'受限动作回放 · 整单严格通过率';
+ el('metrics').innerHTML=stages.map((m,i)=>{
+ const a=s[m][field], pct=(100*a.value).toFixed(0)+'%';
+ return '<div class="kpi"><strong>'+['Base','LoRA SFT','SFT + GRPO'][i]+'</strong><b>'+pct+'</b><small>'+a.n+' / '+a.d+' 单</small><div class="track"><i style="width:'+pct+'"></i></div></div>'}).join('');
+ const old=el('item').value;
+ el('item').replaceChildren(...data.rows.filter(r=>r.mode===mode&&r.stage==='base').map(r=>new Option(key(r),key(r))));
+ if([...el('item').options].some(o=>o.value===old))el('item').value=old;
+ const labels={service_ok:'服务定位',kind_ok:'故障类型',action:'处置动作',route_ok:held?'路由（模型直接选择）':'系统路由（排除固定去重）',routed:'系统路由（全部）',escalate:'选择转人工的比例',dedup:'输入去重后整单',refusal:'应拒单通过',joint:'四字段联合命中'};
+ el('breakdown').innerHTML=table(['检查项','Base','SFT','GRPO'],Object.keys(labels).filter(k=>s.base[k]).map(k=>[labels[k],...stages.map(m=>{const v=s[m][k];return v.n+'/'+v.d+'　'+(100*v.value).toFixed(1)+'%'})]));
+ el('limit').textContent=held?'这 22 单使用独立的四字段输出协议，没有多轮取证，不能和左上方菜单中的整单通过率合并。':'13 类已分析场景，每组 25 次判定含一次控制器去重。24 张模型工单只有 18 份不同输入。遮蔽改动了多类文本线索。';
+ inspect();
+}
+function inspect(){
+ const mode=el('mode').value,k=el('item').value;
+ const rows=stages.map(s=>data.rows.find(r=>r.mode===mode&&r.stage===s&&key(r)===k));
+ el('rows').innerHTML=table(['模型','取证顺序','服务','类型','建议','路由','判定'],rows.map(r=>[r.stage.toUpperCase(),tools(r.tools),esc(r.service),term(r.kind),term(r.plan),term(r.route),r.all_ok?'<b class="pass">通过</b>':'<b class="fail">未通过</b>']));
+ const labels={service_ok:'服务',kind_ok:'类型',route_ok:'路由',remediation_ok:'处置',low_confidence_ok:'置信度',fix_verified_ok:'修复验收',changed_files_ok:'目标文件',refusal_ok:'拒绝',dependency_ok:'去重依赖',action:'动作'};
+ el('why').textContent=rows.map(r=>r.stage.toUpperCase()+' · '+(Object.keys(r.checks).filter(f=>r.checks[f]===false).map(f=>labels[f]||f).join('、')||'适用项全部通过')).join('　　 ');
+ if(k==='s1 / 1'&&mode==='plain')el('why').textContent+='。三次的取证顺序相同。SFT 已改对类别，最终仍转人工。GRPO 改为运维处置。';
+}
+function calc(g,w){
+ const scores=g.map(r=>+(r.process+w*r.coverage+r.outcome+r.penalty).toFixed(9));
+ const avg=scores.reduce((a,b)=>a+b,0)/4,sd=Math.sqrt(scores.reduce((a,b)=>a+(b-avg)**2,0)/3);
+ const top=Math.max(...scores),end=Math.max(...g.map(r=>r.outcome)),hits=g.filter((r,i)=>scores[i]===top).map(r=>r.outcome===end);
+ return {scores,avg,sd,top,adv:scores.map(x=>(x-avg)/(sd+1e-6)),c:hits.every(Boolean)?0:hits.some(Boolean)?1:2};
+}
+function reward(){
+ const w=+el('weight').value/100,g=data.groups[el('group').value],a=calc(g,w);
+ el('scalar').textContent='×'+w.toFixed(2);
+ const max=Math.max(.01,...g.map(r=>r.process+w*r.coverage+r.outcome));
+ el('bars').innerHTML=g.map((r,i)=>'<div class="bars'+(a.scores[i]===a.top?' best':'')+'"><span>轨迹 '+(i+1)+'</span><div class="bar">'+['process','coverage','outcome'].map(k=>'<i class="'+k+'" style="width:'+100*r[k]*(k==='coverage'?w:1)/max+'%"></i>').join('')+'</div><b>'+a.scores[i].toFixed(2)+'</b><span>'+(a.adv[i]>0?'+':'')+a.adv[i].toFixed(3)+'</span></div>').join('');
+ el('detail').innerHTML=table(['编号','依次查看','服务','类别','建议','过程','加权覆盖','终局','惩罚'],g.map((r,i)=>[i+1,tools(r.tools),esc(r.service),term(r.kind),term(r.plan),r.process.toFixed(2),(r.coverage*w).toFixed(2),r.outcome.toFixed(2),r.penalty.toFixed(2)]));
+ el('explain').textContent=(w===1?'实测系数':'假设系数')+'　组均分 '+a.avg.toFixed(3)+'，样本标准差 '+a.sd.toFixed(3)+'。右侧为总分和组内优势。'+['总分领先者同时取得最高终局分。','并列第一中，只有部分轨迹达到最高终局分。','本组总分最高的轨迹未取得最高终局分。'][a.c];
+ const stats=[0,0,0];Object.values(data.groups).forEach(g=>stats[calc(g,w).c]++);
+ el('recount').innerHTML=['同向或终局同分','混合并列','最优完全错开'].map((l,i)=>'<div class="kpi"><strong>'+l+'</strong><b>'+stats[i]+'</b><small>组</small></div>').join('');
+}
+el('group').replaceChildren(...Object.keys(data.groups).sort().map(id=>new Option('告警 #'+id,id)));
+el('group').value='0379';el('group').onchange=el('weight').oninput=reward;
+el('reset').onclick=()=>{el('weight').value=100;reward()};el('reduce').onclick=()=>{el('weight').value=10;reward()};
+el('mode').onchange=cases;el('item').onchange=inspect;
+const {metrics:observations,status:container}=data.preview;
+const [before,after]=observations.samples;
+el('observed').textContent='内存从 '+before[0]+' 升到 '+after[0]+' MiB，容器上限 '+container.limit_mib+' MiB。历史 ID 记录从 '+before[2].toLocaleString('en-US')+' 条增至 '+after[2].toLocaleString('en-US')+' 条。容器记录 OOM '+container.oom_events+' 次，退出码 '+container.exit_code+'。';
+el('choice').innerHTML=Object.entries(data.step3).map(([k,v])=>{
+ const pct=(100*v.code).toFixed(2)+'%';
+ return '<div class="kpi"><strong>'+k.toUpperCase()+'</strong><b>'+pct+'</b><small>查看代码</small><div class="track"><i style="width:'+pct+'"></i></div><strong>实际选择 · '+(v.action==='code'?'查看代码':'结束取证')+'</strong></div>';
+}).join('');
+el('bridge').innerHTML=table(['阶段','依次查看','服务','类别','建议','补丁选项'],Object.entries(data.handoff).map(([k,v])=>[k.toUpperCase(),tools(v.tools),esc(v.decisions.service),term(v.decisions.kind),term(v.decisions.plan),term(v.decisions.patch)]));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.id);
+});cases();reward();
+</script></body></html>

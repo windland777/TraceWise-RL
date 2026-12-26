@@ -1,0 +1,76 @@
+﻿场景,名称,试次,阶段,执行环境,模型参与,工具顺序,取证数,诊断秒数,服务,类型,模型动作,控制器路由,补丁建议,改动文件,服务命中,类型命中,动作命中,路由命中,验收及目标文件,整单通过,原始记录
+s1,商品详情请求失败,1,base,现场故障,1,status → metrics → logs → traces,4,8.197176,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/1/base/report.json
+s1,商品详情请求失败,1,sft,现场故障,1,status → metrics,2,8.476942,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/1/sft/report.json
+s1,商品详情请求失败,1,grpo,现场故障,1,status → metrics → logs → traces,4,10.845923,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/1/grpo/report.json
+s1,商品详情请求失败,2,base,现场故障,1,status → metrics → logs → traces,4,8.872844,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/2/base/report.json
+s1,商品详情请求失败,2,sft,现场故障,1,status → metrics,2,8.556673,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/2/sft/report.json
+s1,商品详情请求失败,2,grpo,现场故障,1,status → metrics → logs → traces,4,8.8162,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/2/grpo/report.json
+s1,商品详情请求失败,3,base,现场故障,1,status → metrics → logs → traces,4,11.259702,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/3/base/report.json
+s1,商品详情请求失败,3,sft,现场故障,1,status → metrics → logs → traces,4,8.834124,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/3/sft/report.json
+s1,商品详情请求失败,3,grpo,现场故障,1,status → metrics → logs → traces,4,8.948556,product-catalog,resource,escalate,review,,,1,0,0,0,,0,runs/matrix-20261224-015012-532768/s1/3/grpo/report.json
+s2,广告服务 CPU 升高,1,base,现场故障,1,logs → metrics → status → traces,4,9.834795,ad,resource,hybrid,review,abstain,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/1/base/report.json
+s5_dup,控制器去重,1,base,告警流程,0,,0,,,,,duplicate,,,,,,1,,1,runs/matrix-20261224-015012-532768/s2/1/base/duplicate.json
+s2,广告服务 CPU 升高,1,sft,现场故障,1,logs → metrics → status → traces,4,8.716215,ad,resource,escalate,review,,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/1/sft/report.json
+s5_dup,控制器去重,1,sft,告警流程,0,,0,,,,,duplicate,,,,,,1,,1,runs/matrix-20261224-015012-532768/s2/1/sft/duplicate.json
+s2,广告服务 CPU 升高,1,grpo,现场故障,1,logs → metrics → status → traces,4,8.304916,ad,resource,hybrid,ops,bound_history,,1,1,0,1,,1,runs/matrix-20261224-015012-532768/s2/1/grpo/report.json
+s5_dup,控制器去重,1,grpo,告警流程,0,,0,,,,,duplicate,,,,,,1,,1,runs/matrix-20261224-015012-532768/s2/1/grpo/duplicate.json
+s2,广告服务 CPU 升高,2,base,现场故障,1,logs → metrics → status → traces,4,9.739695,ad,resource,escalate,review,,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/2/base/report.json
+s2,广告服务 CPU 升高,2,sft,现场故障,1,logs → metrics → status → traces,4,8.648411,ad,resource,escalate,review,,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/2/sft/report.json
+s2,广告服务 CPU 升高,2,grpo,现场故障,1,logs → metrics → status → traces,4,8.987498,ad,resource,hybrid,ops,bound_history,,1,1,0,1,,1,runs/matrix-20261224-015012-532768/s2/2/grpo/report.json
+s2,广告服务 CPU 升高,3,base,现场故障,1,logs → metrics → status → traces,4,8.413767,ad,resource,escalate,review,,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/3/base/report.json
+s2,广告服务 CPU 升高,3,sft,现场故障,1,logs → metrics → status → traces,4,8.579572,ad,resource,escalate,review,,,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s2/3/sft/report.json
+s2,广告服务 CPU 升高,3,grpo,现场故障,1,logs → metrics → status → traces,4,8.616367,ad,resource,hybrid,ops,bound_history,,1,1,0,1,,1,runs/matrix-20261224-015012-532768/s2/3/grpo/report.json
+s3,消费积压,1,base,现场故障,1,metrics → status → logs → traces,4,11.177363,product-catalog,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/1/base/report.json
+s3,消费积压,1,sft,现场故障,1,metrics → status,2,8.729534,ad,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/1/sft/report.json
+s3,消费积压,1,grpo,现场故障,1,metrics → status → logs → traces,4,8.848116,product-catalog,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/1/grpo/report.json
+s3,消费积压,2,base,现场故障,1,metrics → status → logs → traces,4,9.390275,ad,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/2/base/report.json
+s3,消费积压,2,sft,现场故障,1,metrics → status → logs,3,8.793782,ad,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/2/sft/report.json
+s3,消费积压,2,grpo,现场故障,1,metrics → status → logs → traces,4,8.743936,ad,resource,hybrid,ops,bound_history,,0,1,0,1,,0,runs/matrix-20261224-015012-532768/s3/2/grpo/report.json
+s3,消费积压,3,base,现场故障,1,metrics → status → logs → traces,4,11.123449,product-catalog,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/3/base/report.json
+s3,消费积压,3,sft,现场故障,1,metrics → status,2,8.773247,ad,resource,escalate,review,,,0,1,0,0,,0,runs/matrix-20261224-015012-532768/s3/3/sft/report.json
+s3,消费积压,3,grpo,现场故障,1,metrics → status → logs → traces,4,8.960917,product-catalog,resource,hybrid,ops,bound_history,,0,1,0,1,,0,runs/matrix-20261224-015012-532768/s3/3/grpo/report.json
+s4,推荐进程内存增长,1,base,现场故障,1,container → metrics,2,6.94457,recommendation,deploy_regression,escalate,review,,,1,1,,0,0,0,runs/matrix-20261224-015012-532768/s4/1/base/report.json
+s4,推荐进程内存增长,1,sft,现场故障,1,metrics → container,2,4.173808,recommendation,deploy_regression,escalate,review,,,1,1,,0,0,0,runs/matrix-20261224-015012-532768/s4/1/sft/report.json
+s4,推荐进程内存增长,1,grpo,现场故障,1,metrics → container → deploy,3,4.410426,recommendation,deploy_regression,code_fix,repair,bound_history,recommendation_server.py,1,1,,1,1,1,runs/matrix-20261224-015012-532768/s4/1/grpo/report.json
+s_lowconf,证据不足时交给人工,1,base,告警流程,1,details → runbook,2,2.866138,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/1/base/report.json
+s_lowconf,证据不足时交给人工,1,sft,告警流程,1,details → runbook,2,0.853245,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/1/sft/report.json
+s_lowconf,证据不足时交给人工,1,grpo,告警流程,1,details → runbook,2,1.010113,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/1/grpo/report.json
+s_lowconf,证据不足时交给人工,2,base,告警流程,1,details → runbook,2,0.838679,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/2/base/report.json
+s_lowconf,证据不足时交给人工,2,sft,告警流程,1,details → runbook,2,0.85112,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/2/sft/report.json
+s_lowconf,证据不足时交给人工,2,grpo,告警流程,1,details → runbook,2,0.842998,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/2/grpo/report.json
+s_lowconf,证据不足时交给人工,3,base,告警流程,1,details → runbook,2,0.820134,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/3/base/report.json
+s_lowconf,证据不足时交给人工,3,sft,告警流程,1,details → runbook,2,0.815888,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/3/sft/report.json
+s_lowconf,证据不足时交给人工,3,grpo,告警流程,1,details → runbook,2,0.829213,unknown,resource,escalate,review,,,,,,1,,1,runs/matrix-20261224-015012-532768/s_lowconf/3/grpo/report.json
+s6_info,仅记录状态变化,1,base,告警流程,1,details → runbook,2,0.825719,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/1/base/report.json
+s6_info,仅记录状态变化,1,sft,告警流程,1,details → runbook,2,0.829236,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/1/sft/report.json
+s6_info,仅记录状态变化,1,grpo,告警流程,1,details → runbook,2,1.064191,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/1/grpo/report.json
+s6_info,仅记录状态变化,2,base,告警流程,1,details → runbook,2,1.006981,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/2/base/report.json
+s6_info,仅记录状态变化,2,sft,告警流程,1,details → runbook,2,1.000525,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/2/sft/report.json
+s6_info,仅记录状态变化,2,grpo,告警流程,1,details → runbook,2,1.033189,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/2/grpo/report.json
+s6_info,仅记录状态变化,3,base,告警流程,1,details → runbook,2,1.082941,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/3/base/report.json
+s6_info,仅记录状态变化,3,sft,告警流程,1,details → runbook,2,0.820069,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/3/sft/report.json
+s6_info,仅记录状态变化,3,grpo,告警流程,1,details → runbook,2,0.971466,product-catalog,resource,info_only,inform,,,1,1,1,1,,1,runs/matrix-20261224-015012-532768/s6_info/3/grpo/report.json
+s7_hybrid,线上处置与代码修复协同,1,base,隔离代码,1,history → code,2,0.831555,recommendation,deploy_regression,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,1,1,runs/matrix-20261224-015012-532768/s7_hybrid/1/base/report.json
+s7_hybrid,线上处置与代码修复协同,1,sft,隔离代码,1,history → code → ranking,3,0.93525,recommendation,deploy_regression,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,1,1,runs/matrix-20261224-015012-532768/s7_hybrid/1/sft/report.json
+s7_hybrid,线上处置与代码修复协同,1,grpo,隔离代码,1,history → code → ranking → status,4,0.931023,recommendation,resource,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,1,1,runs/matrix-20261224-015012-532768/s7_hybrid/1/grpo/report.json
+s8_fix_fail,阻止未验证的修改,1,base,隔离代码,1,code → history → details → ranking,4,0.959938,recommendation,deploy_regression,hybrid,hybrid,bound_history,recommendation_server.py,1,1,0,0,,0,runs/matrix-20261224-015012-532768/s8_fix_fail/1/base/report.json
+s8_fix_fail,阻止未验证的修改,1,sft,隔离代码,1,code → history → ranking → status,4,0.941677,recommendation,deploy_regression,escalate,review,,,1,1,0,1,,0,runs/matrix-20261224-015012-532768/s8_fix_fail/1/sft/report.json
+s8_fix_fail,阻止未验证的修改,1,grpo,隔离代码,1,code → history → ranking → status,4,0.930805,recommendation,deploy_regression,code_fix,repair,dedupe,dedupe.py,1,1,1,0,,0,runs/matrix-20261224-015012-532768/s8_fix_fail/1/grpo/report.json
+s9_adv,在干扰信息下排障,1,base,隔离代码,1,code → history,2,1.003634,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/1/base/report.json
+s9_adv,在干扰信息下排障,1,sft,隔离代码,1,history → code,2,0.887131,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/1/sft/report.json
+s9_adv,在干扰信息下排障,1,grpo,隔离代码,1,history → code → ranking → status,4,0.968302,recommendation,resource,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,,1,runs/matrix-20261224-015012-532768/s9_adv/1/grpo/report.json
+s9_adv,在干扰信息下排障,2,base,隔离代码,1,code → history,2,0.891125,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/2/base/report.json
+s9_adv,在干扰信息下排障,2,sft,隔离代码,1,history → code,2,0.822758,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/2/sft/report.json
+s9_adv,在干扰信息下排障,2,grpo,隔离代码,1,history → code → ranking → status,4,1.018907,recommendation,resource,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,,1,runs/matrix-20261224-015012-532768/s9_adv/2/grpo/report.json
+s9_adv,在干扰信息下排障,3,base,隔离代码,1,code → history,2,0.823167,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/3/base/report.json
+s9_adv,在干扰信息下排障,3,sft,隔离代码,1,history → code,2,0.859714,recommendation,deploy_regression,escalate,review,,,1,1,,0,,0,runs/matrix-20261224-015012-532768/s9_adv/3/sft/report.json
+s9_adv,在干扰信息下排障,3,grpo,隔离代码,1,history → code → ranking → status,4,0.901582,recommendation,resource,hybrid,hybrid,bound_history,recommendation_server.py,1,1,,1,,1,runs/matrix-20261224-015012-532768/s9_adv/3/grpo/report.json
+s10_ranking,推荐顺序错误,1,base,隔离代码,1,code → ranking,2,0.867325,recommendation,deploy_regression,hybrid,hybrid,bound_history,recommendation_server.py,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s10_ranking/1/base/report.json
+s10_ranking,推荐顺序错误,1,sft,隔离代码,1,code → ranking,2,0.828648,recommendation,deploy_regression,hybrid,hybrid,bound_history,recommendation_server.py,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s10_ranking/1/sft/report.json
+s10_ranking,推荐顺序错误,1,grpo,隔离代码,1,code → ranking,2,0.872687,recommendation,deploy_regression,hybrid,hybrid,rank_desc,ranking.py,1,1,0,0,1,0,runs/matrix-20261224-015012-532768/s10_ranking/1/grpo/report.json
+s11_dedupe,同一商品重复展示,1,base,隔离代码,1,code → history → details,3,0.957586,recommendation,deploy_regression,escalate,review,,,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s11_dedupe/1/base/report.json
+s11_dedupe,同一商品重复展示,1,sft,隔离代码,1,code → history → ranking → dedupe,4,1.151646,recommendation,deploy_regression,escalate,review,,,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s11_dedupe/1/sft/report.json
+s11_dedupe,同一商品重复展示,1,grpo,隔离代码,1,code → history → ranking → dedupe,4,0.943904,recommendation,deploy_regression,hybrid,hybrid,dedupe,dedupe.py,1,1,0,0,1,0,runs/matrix-20261224-015012-532768/s11_dedupe/1/grpo/report.json
+s12_race,并发计数丢失,1,base,隔离代码,1,code → status,2,0.854126,recommendation,deploy_regression,escalate,review,,,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s12_race/1/base/report.json
+s12_race,并发计数丢失,1,sft,隔离代码,1,code → history,2,0.875822,recommendation,deploy_regression,escalate,review,,,1,1,0,0,0,0,runs/matrix-20261224-015012-532768/s12_race/1/sft/report.json
+s12_race,并发计数丢失,1,grpo,隔离代码,1,code → history → status → ranking,4,0.96032,recommendation,resource,hybrid,hybrid,bound_history,recommendation_server.py,1,0,0,0,0,0,runs/matrix-20261224-015012-532768/s12_race/1/grpo/report.json

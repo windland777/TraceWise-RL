@@ -1,0 +1,316 @@
+{
+  "source": "s4-live-20261223-233227-402479",
+  "model": "Qwen3-1.7B",
+  "mode": "read_only_replay",
+  "input_sha256": "9d920b63044c845ed3e13a3d0291b33dc351183376fa8769f343dcccfba0df1a",
+  "preview": {
+    "metrics": {
+      "columns": [
+        "memory_mib",
+        "requests",
+        "seen_ids"
+      ],
+      "samples": [
+        [
+          17.46,
+          8142,
+          24426
+        ],
+        [
+          127.5,
+          249863,
+          749589
+        ]
+      ]
+    },
+    "status": {
+      "limit_mib": 128,
+      "oom_killed": true,
+      "oom_events": 1,
+      "exit_code": 137,
+      "restarted": true
+    }
+  },
+  "executed": false,
+  "base": {
+    "steps": [
+      {
+        "field": "tool",
+        "action": "status",
+        "prompt_sha256": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+        "probabilities": {
+          "metrics": 0.002269,
+          "status": 0.997731,
+          "code": 0.0
+        }
+      },
+      {
+        "field": "tool",
+        "action": "metrics",
+        "prompt_sha256": "95b90b45ba473034fbb97efc2bedf22bb8f2deaa2ff33569f66cbdad453e72cf",
+        "probabilities": {
+          "metrics": 0.999995,
+          "code": 5e-06
+        }
+      },
+      {
+        "field": "tool",
+        "action": "finish",
+        "prompt_sha256": "53a35990f8474d63136c24ac8cf8c62a3c32ad0a97a9bb236a53d3aa227dea3e",
+        "probabilities": {
+          "code": 0.002728,
+          "finish": 0.997272
+        }
+      },
+      {
+        "field": "service",
+        "action": "recommendation",
+        "prompt_sha256": "39e367d16ca6d628333b8c4046fe838b4ec533f10a5b7b6628f5f1a2e4c9983e",
+        "probabilities": {
+          "ad": 0.000134,
+          "checkout": 1.1e-05,
+          "fraud-detection": 3e-06,
+          "frontend": 3e-06,
+          "kafka": 0.0,
+          "product-catalog": 4e-06,
+          "recommendation": 0.999819,
+          "unknown": 1.1e-05,
+          "accounting": 0.0,
+          "cart": 0.0,
+          "currency": 0.0,
+          "email": 0.0,
+          "image-provider": 1e-06,
+          "payment": 0.0,
+          "quote": 4e-06,
+          "shipping": 0.0,
+          "valkey-cart": 9e-06
+        }
+      },
+      {
+        "field": "kind",
+        "action": "deploy_regression",
+        "prompt_sha256": "58ee58bba3da93e4860498cb92ed2d903959f9250329ef5c97af54bfe67b84a3",
+        "probabilities": {
+          "resource": 0.017998,
+          "config": 2.3e-05,
+          "dependency": 6e-06,
+          "deploy_regression": 0.981973
+        }
+      },
+      {
+        "field": "plan",
+        "action": "escalate",
+        "prompt_sha256": "75e180b1d12b5d1a54bf2ee614f7b63ea3336f7d38422f306d4d88e0f03ba133",
+        "probabilities": {
+          "info_only": 0.014258,
+          "online_op": 0.074463,
+          "code_fix": 0.238617,
+          "hybrid": 0.312535,
+          "escalate": 0.360127
+        }
+      }
+    ],
+    "tools": [
+      "status",
+      "metrics"
+    ],
+    "decisions": {
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate"
+    }
+  },
+  "sft_sha256": "13e3d2b289438085f2c00740f1d25e162777622a11261c0d2125dba6f844b414",
+  "sft": {
+    "steps": [
+      {
+        "field": "tool",
+        "action": "metrics",
+        "prompt_sha256": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+        "probabilities": {
+          "metrics": 0.724155,
+          "status": 0.275542,
+          "code": 0.000304
+        }
+      },
+      {
+        "field": "tool",
+        "action": "status",
+        "prompt_sha256": "c4a7f5d3a5ec0bf7e09f4717c0017ce6bc2e6491dd79056001f4cc61a77adf9a",
+        "probabilities": {
+          "status": 0.994211,
+          "code": 0.005788
+        }
+      },
+      {
+        "field": "tool",
+        "action": "finish",
+        "prompt_sha256": "453a01a424e981c431bd91754040c88ef9a8a670822d7fdf82e4cda9fcc39882",
+        "probabilities": {
+          "code": 0.287185,
+          "finish": 0.712815
+        }
+      },
+      {
+        "field": "service",
+        "action": "recommendation",
+        "prompt_sha256": "54168f51563f9a3382f177be05a0115e09e06be5a9c4037ddb126041c817fddc",
+        "probabilities": {
+          "ad": 0.001032,
+          "checkout": 2.6e-05,
+          "fraud-detection": 2e-06,
+          "frontend": 2e-06,
+          "kafka": 0.0,
+          "product-catalog": 2e-06,
+          "recommendation": 0.998169,
+          "unknown": 0.000729,
+          "accounting": 0.0,
+          "cart": 0.0,
+          "currency": 0.0,
+          "email": 0.0,
+          "image-provider": 4e-06,
+          "payment": 0.0,
+          "quote": 2e-06,
+          "shipping": 2e-06,
+          "valkey-cart": 2.9e-05
+        }
+      },
+      {
+        "field": "kind",
+        "action": "deploy_regression",
+        "prompt_sha256": "5d0c0c2d9699a8d72fc7a9c9d3a4a3d7259a99812b417ccc5064ad72f5c2c161",
+        "probabilities": {
+          "resource": 0.017929,
+          "config": 5.9e-05,
+          "dependency": 1e-06,
+          "deploy_regression": 0.982011
+        }
+      },
+      {
+        "field": "plan",
+        "action": "escalate",
+        "prompt_sha256": "6ae34434e52340791277f346c1ab81309dab821eca9c95e5e7ae32868a4fd8a5",
+        "probabilities": {
+          "info_only": 0.011024,
+          "online_op": 0.039482,
+          "code_fix": 0.209777,
+          "hybrid": 0.057745,
+          "escalate": 0.681973
+        }
+      }
+    ],
+    "tools": [
+      "metrics",
+      "status"
+    ],
+    "decisions": {
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate"
+    }
+  },
+  "adapter_sha256": "88ddd0238ad598fe9bd5f33d06a64ff2daaddc9f0b4630d34702ce6667e6acb1",
+  "grpo": {
+    "steps": [
+      {
+        "field": "tool",
+        "action": "metrics",
+        "prompt_sha256": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+        "probabilities": {
+          "metrics": 0.685119,
+          "status": 0.31444,
+          "code": 0.000441
+        }
+      },
+      {
+        "field": "tool",
+        "action": "status",
+        "prompt_sha256": "c4a7f5d3a5ec0bf7e09f4717c0017ce6bc2e6491dd79056001f4cc61a77adf9a",
+        "probabilities": {
+          "status": 0.99469,
+          "code": 0.00531
+        }
+      },
+      {
+        "field": "tool",
+        "action": "code",
+        "prompt_sha256": "453a01a424e981c431bd91754040c88ef9a8a670822d7fdf82e4cda9fcc39882",
+        "probabilities": {
+          "code": 0.680733,
+          "finish": 0.319267
+        }
+      },
+      {
+        "field": "service",
+        "action": "recommendation",
+        "prompt_sha256": "0f7576bd5ff6b56a46d42f0b1422f0f2f251537e9c3a8c3cc58d54e7959d19a6",
+        "probabilities": {
+          "ad": 0.004377,
+          "checkout": 0.000265,
+          "fraud-detection": 5e-06,
+          "frontend": 4e-06,
+          "kafka": 0.0,
+          "product-catalog": 3e-06,
+          "recommendation": 0.995229,
+          "unknown": 8.8e-05,
+          "accounting": 0.0,
+          "cart": 0.0,
+          "currency": 0.0,
+          "email": 0.0,
+          "image-provider": 2e-06,
+          "payment": 0.0,
+          "quote": 2e-06,
+          "shipping": 3e-06,
+          "valkey-cart": 2e-05
+        }
+      },
+      {
+        "field": "kind",
+        "action": "deploy_regression",
+        "prompt_sha256": "e0e98ec48e311cafd061dabc23fd66059ef943312eb3f5d4c588ca67e9755c33",
+        "probabilities": {
+          "resource": 0.017627,
+          "config": 0.000457,
+          "dependency": 3e-06,
+          "deploy_regression": 0.981912
+        }
+      },
+      {
+        "field": "plan",
+        "action": "code_fix",
+        "prompt_sha256": "334e2085099450edcafbbdc353621e27f42cd84a2f4692e62aa49072a717efbf",
+        "probabilities": {
+          "info_only": 0.050607,
+          "online_op": 0.038099,
+          "code_fix": 0.776542,
+          "hybrid": 0.103734,
+          "escalate": 0.031018
+        }
+      },
+      {
+        "field": "patch",
+        "action": "bound_history",
+        "prompt_sha256": "085c1e6f19541deab6e212bd7b7fd06e0d9a6159a2ce30267cfd4de61061cb51",
+        "probabilities": {
+          "bound_history": 0.998903,
+          "rank_desc": 4.1e-05,
+          "dedupe": 9.1e-05,
+          "lock_counter": 6e-05,
+          "exclude": 1.2e-05,
+          "abstain": 0.000893
+        }
+      }
+    ],
+    "tools": [
+      "metrics",
+      "status",
+      "code"
+    ],
+    "decisions": {
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "code_fix",
+      "patch": "bound_history"
+    }
+  }
+}

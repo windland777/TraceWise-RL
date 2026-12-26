@@ -1,0 +1,4184 @@
+{
+ "training": {
+  "records": 613,
+  "trajectories": 59,
+  "tool_targets": 554,
+  "supervised_tokens": 111561,
+  "rollouts": 236,
+  "calls": 733,
+  "evidence": 619,
+  "varied": 53,
+  "model": "Qwen3-1.7B",
+  "trainable": 1605632,
+  "sample_sha256": "a544765ceb30c381a594ab9c50257ecf829f965b0bd03bedb2562c939c4c4db7",
+  "sft": {
+   "seconds": 72.709,
+   "peak_gib": 9.897,
+   "updates": 52,
+   "adapter_sha256": "13e3d2b289438085f2c00740f1d25e162777622a11261c0d2125dba6f844b414"
+  },
+  "grpo": {
+   "seconds": 198.415,
+   "peak_gib": 8.145,
+   "updates": 30,
+   "adapter_sha256": "88ddd0238ad598fe9bd5f33d06a64ff2daaddc9f0b4630d34702ce6667e6acb1"
+  }
+ },
+ "groups": {
+  "0001": [
+   {
+    "tools": [
+     "traces",
+     "metrics"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": -1.0404325723648071
+   },
+   {
+    "tools": [
+     "config",
+     "traces",
+     "metrics",
+     "logs"
+    ],
+    "service": "product-catalog",
+    "kind": "dependency",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.5,
+    "coverage": 3.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 4.6,
+    "advantage": 1.3641225099563599
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": -0.11560361832380295
+   },
+   {
+    "tools": [
+     "traces",
+     "metrics"
+    ],
+    "service": "recommendation",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.9,
+    "advantage": -0.20808641612529755
+   }
+  ],
+  "0002": [
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "status",
+     "details"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.2,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 3.15,
+    "advantage": -0.10510649532079697
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "config"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.25,
+    "advantage": -1.3663878440856934
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "logs"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.65,
+    "advantage": 0.5956052541732788
+   },
+   {
+    "tools": [
+     "details",
+     "metrics",
+     "traces",
+     "logs"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 3.85,
+    "advantage": 0.8758897185325623
+   }
+  ],
+  "0003": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "logs"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 2.2,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 3.05,
+    "advantage": -0.40575098991394043
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "details",
+     "config"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 2.2,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 3.05,
+    "advantage": -0.40575098991394043
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "details",
+     "config"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.75,
+    "advantage": -0.6762515902519226
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.15,
+    "advantage": 1.4877536296844482
+   }
+  ],
+  "0004": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "recommendation",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "recommendation",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "recommendation",
+    "kind": "dependency",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.1,
+    "advantage": 1.2247298955917358
+   },
+   {
+    "tools": [
+     "traces",
+     "metrics"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.9,
+    "advantage": -1.2247298955917358
+   }
+  ],
+  "0008": [
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "logs"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 1.3174606561660767
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "runbook"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.3,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.95,
+    "advantage": 0.14638444781303406
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "code",
+     "details"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.1,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": -0.4391540288925171
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "logs"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": -1.0246925354003906
+   }
+  ],
+  "0010": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "product-catalog",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": 0.36927279829978943
+   },
+   {
+    "tools": [
+     "traces",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": 0.36927279829978943
+   },
+   {
+    "tools": [
+     "traces",
+     "status"
+    ],
+    "service": "product-catalog",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.1,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.5,
+    "advantage": -1.4770928621292114
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "product-catalog",
+    "kind": "dependency",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.1,
+    "advantage": 0.7385455965995789
+   }
+  ],
+  "0012": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": -0.49999240040779114
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": -0.49999240040779114
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.1,
+    "advantage": 1.4999676942825317
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.0,
+    "advantage": -0.49999240040779114
+   }
+  ],
+  "0377": [
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "status",
+     "logs"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 4.2,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.9,
+    "advantage": 0.8488711714744568
+   },
+   {
+    "tools": [
+     "traces",
+     "metrics",
+     "status",
+     "logs"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.6,
+    "advantage": -0.6063358783721924
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "logs",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.5,
+    "advantage": -1.0914041996002197
+   },
+   {
+    "tools": [
+     "status",
+     "traces",
+     "metrics",
+     "logs"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 4.2,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.9,
+    "advantage": 0.8488711714744568
+   }
+  ],
+  "0379": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": -0.36392977833747864
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": -0.6998648643493652
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.4,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.95,
+    "advantage": 1.4837135076522827
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.25,
+    "advantage": -0.41991889476776123
+   }
+  ],
+  "0381": [
+   {
+    "tools": [
+     "config",
+     "status"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.1,
+    "penalty": -0.2,
+    "total": 0.9,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "config",
+     "metrics"
+    ],
+    "service": "fraud-detection",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.4,
+    "penalty": -0.2,
+    "total": 1.1,
+    "advantage": 1.4142038822174072
+   },
+   {
+    "tools": [
+     "metrics",
+     "config"
+    ],
+    "service": "fraud-detection",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.1,
+    "penalty": -0.2,
+    "total": 0.8,
+    "advantage": -0.7071015238761902
+   },
+   {
+    "tools": [
+     "config",
+     "metrics"
+    ],
+    "service": "fraud-detection",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.1,
+    "penalty": -0.2,
+    "total": 0.8,
+    "advantage": -0.7071015238761902
+   }
+  ],
+  "0419": [
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "status",
+     "details"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.85,
+    "advantage": 0.7904767990112305
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "config"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.25,
+    "advantage": -0.6148156523704529
+   },
+   {
+    "tools": [
+     "config",
+     "metrics",
+     "traces",
+     "status"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.5,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.9,
+    "advantage": 0.9075850248336792
+   },
+   {
+    "tools": [
+     "details",
+     "metrics",
+     "traces",
+     "config"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "lock_counter",
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -1.0832467079162598
+   }
+  ],
+  "0429": [
+   {
+    "tools": [
+     "metrics",
+     "details"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.15,
+    "coverage": 1.5,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 1.75,
+    "advantage": -0.8864437341690063
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "config",
+     "details"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.35,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": 0.7713209390640259
+   },
+   {
+    "tools": [
+     "metrics",
+     "config"
+    ],
+    "service": "checkout",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 1.5,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 1.8,
+    "advantage": -0.8403947353363037
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "logs",
+     "config"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 3.0,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.955517053604126
+   }
+  ],
+  "0493": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -0.49999886751174927
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": 1.4999974966049194
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -0.49999886751174927
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -0.49999886751174927
+   }
+  ],
+  "0495": [
+   {
+    "tools": [
+     "metrics",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.3,
+    "coverage": 2.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.5,
+    "advantage": -1.264959454536438
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.6,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 1.1663907766342163
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.4,
+    "advantage": -0.08214021474123001
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "config"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.5,
+    "coverage": 3.0,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.6,
+    "advantage": 0.18070821464061737
+   }
+  ],
+  "0525": [
+   {
+    "tools": [
+     "config",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 1.0,
+    "advantage": -0.47387775778770447
+   },
+   {
+    "tools": [
+     "details",
+     "metrics",
+     "traces",
+     "logs"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": 1.4990007877349854
+   },
+   {
+    "tools": [
+     "config",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "lock_counter",
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 0.9,
+    "advantage": -0.5512455701828003
+   },
+   {
+    "tools": [
+     "config",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 1.0,
+    "advantage": -0.47387775778770447
+   }
+  ],
+  "0605": [
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": -0.8660063147544861
+   },
+   {
+    "tools": [
+     "status",
+     "logs",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": -0.8660063147544861
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.45,
+    "advantage": 0.8660145998001099
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.45,
+    "advantage": 0.8660145998001099
+   }
+  ],
+  "0609": [
+   {
+    "tools": [
+     "code",
+     "logs",
+     "status",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "code",
+     "status",
+     "logs",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "code",
+     "status",
+     "logs",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "code",
+     "logs",
+     "status",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   }
+  ],
+  "0617": [
+   {
+    "tools": [
+     "code",
+     "metrics",
+     "status",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.5,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.2,
+    "advantage": 0.7764127254486084
+   },
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.4,
+    "advantage": -1.3189661502838135
+   },
+   {
+    "tools": [
+     "metrics",
+     "code",
+     "logs",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.5,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.2,
+    "advantage": 0.7764127254486084
+   },
+   {
+    "tools": [
+     "code",
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 3.3,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.85,
+    "advantage": -0.23385928571224213
+   }
+  ],
+  "0630": [
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "code",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.3,
+    "advantage": -0.4999828636646271
+   },
+   {
+    "tools": [
+     "code",
+     "metrics",
+     "status",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 4.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 5.4,
+    "advantage": 1.4999772310256958
+   },
+   {
+    "tools": [
+     "code",
+     "metrics",
+     "status",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.3,
+    "advantage": -0.4999828636646271
+   },
+   {
+    "tools": [
+     "metrics",
+     "code",
+     "logs",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 4.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 5.3,
+    "advantage": -0.4999828636646271
+   }
+  ],
+  "0702": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": 0.11937210708856583
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -1.3813040256500244
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.4,
+    "advantage": 0.255797415971756
+   },
+   {
+    "tools": [
+     "metrics",
+     "code",
+     "details",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.3,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.95,
+    "advantage": 1.0061354637145996
+   }
+  ],
+  "0705": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.4,
+    "advantage": -0.6063360571861267
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.8488702774047852
+   },
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "cart",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": -1.0914056301116943
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "lock_counter",
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.8488702774047852
+   }
+  ],
+  "0706": [
+   {
+    "tools": [
+     "config",
+     "details",
+     "metrics"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.5,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.3,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.5,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "config"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.3,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.5,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "config",
+     "details"
+    ],
+    "service": "payment",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.3,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.5,
+    "advantage": 0.0
+   }
+  ],
+  "0707": [
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "traces",
+     "details"
+    ],
+    "service": "shipping",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.6,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": -0.048911742866039276
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "shipping",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -1.173877477645874
+   },
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "traces",
+     "logs"
+    ],
+    "service": "shipping",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.7,
+    "advantage": 1.2717002630233765
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "status"
+    ],
+    "service": "shipping",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.6,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": -0.048911742866039276
+   }
+  ],
+  "0708": [
+   {
+    "tools": [
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.05,
+    "coverage": 0.0,
+    "outcome": 0.5,
+    "penalty": -0.2,
+    "total": 0.35,
+    "advantage": 1.4142035245895386
+   },
+   {
+    "tools": [
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.05,
+    "coverage": 0.0,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 0.05,
+    "advantage": -0.7071018815040588
+   },
+   {
+    "tools": [
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.05,
+    "coverage": 0.0,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 0.05,
+    "advantage": -0.7071018815040588
+   },
+   {
+    "tools": [
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.05,
+    "coverage": 0.0,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 0.15,
+    "advantage": 0.0
+   }
+  ],
+  "0709": [
+   {
+    "tools": [
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 1.1,
+    "advantage": 0.8660114407539368
+   },
+   {
+    "tools": [
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 1.0,
+    "advantage": -0.8660094141960144
+   },
+   {
+    "tools": [
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 1.0,
+    "advantage": -0.8660094141960144
+   },
+   {
+    "tools": [
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 1.1,
+    "advantage": 0.8660114407539368
+   }
+  ],
+  "0712": [
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "details",
+     "logs"
+    ],
+    "service": "recommendation",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.15,
+    "advantage": -0.46199384331703186
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "logs",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 4.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 5.4,
+    "advantage": 1.4629793167114258
+   },
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "logs",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 3.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.3,
+    "advantage": -0.23099692165851593
+   },
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "details",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.3,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.95,
+    "advantage": -0.7699896097183228
+   }
+  ],
+  "0714": [
+   {
+    "tools": [
+     "status",
+     "traces",
+     "metrics",
+     "logs"
+    ],
+    "service": "quote",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.6,
+    "advantage": 0.4236074984073639
+   },
+   {
+    "tools": [
+     "traces",
+     "status",
+     "metrics",
+     "logs"
+    ],
+    "service": "quote",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.6,
+    "coverage": 4.2,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.9,
+    "advantage": 0.6446203589439392
+   },
+   {
+    "tools": [
+     "traces",
+     "status",
+     "metrics",
+     "logs"
+    ],
+    "service": "quote",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "dedupe",
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.6,
+    "advantage": 0.4236074984073639
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": -1.4918357133865356
+   }
+  ],
+  "0715": [
+   {
+    "tools": [
+     "traces",
+     "logs"
+    ],
+    "service": "email",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.4,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 1.9,
+    "advantage": -0.9150624871253967
+   },
+   {
+    "tools": [
+     "logs",
+     "config"
+    ],
+    "service": "email",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.3,
+    "coverage": 2.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.5,
+    "advantage": 0.13072282075881958
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "email",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.2,
+    "advantage": 1.3508057594299316
+   },
+   {
+    "tools": [
+     "traces",
+     "config"
+    ],
+    "service": "email",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.1,
+    "advantage": -0.5664675235748291
+   }
+  ],
+  "0718": [
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.5,
+    "coverage": 3.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.5,
+    "advantage": 0.41893383860588074
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "details"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": -1.4539461135864258
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.5,
+    "coverage": 4.2,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 4.7,
+    "advantage": 0.8132239580154419
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.5,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.4,
+    "advantage": 0.22178877890110016
+   }
+  ],
+  "0719": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "logs"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 2.2,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.85,
+    "advantage": 0.12556175887584686
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 2.1,
+    "advantage": -0.950680673122406
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "status",
+     "config"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.5,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.7,
+    "advantage": 1.3453034162521362
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.0,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.4,
+    "advantage": -0.5201834440231323
+   }
+  ],
+  "0720": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.2,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.2,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.2,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "dependency",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.2,
+    "advantage": 0.0
+   }
+  ],
+  "0721": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.5909203886985779
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "fraud-detection",
+    "kind": "resource",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 3.5,
+    "advantage": 1.4862536191940308
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.5909203886985779
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 2.25,
+    "advantage": -0.3044135570526123
+   }
+  ],
+  "0722": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": -0.48244792222976685
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 1.95,
+    "advantage": -0.8040793538093567
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "frontend",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": 1.4473422765731812
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.160816490650177
+   }
+  ],
+  "0723": [
+   {
+    "tools": [
+     "status",
+     "traces",
+     "logs",
+     "details"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.4630231261253357
+   },
+   {
+    "tools": [
+     "traces",
+     "details",
+     "logs",
+     "config"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "rank_desc",
+    "process": 0.35,
+    "coverage": 2.2,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.85,
+    "advantage": -1.4980175495147705
+   },
+   {
+    "tools": [
+     "traces",
+     "details",
+     "status",
+     "logs"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.4630231261253357
+   },
+   {
+    "tools": [
+     "status",
+     "traces",
+     "logs",
+     "config"
+    ],
+    "service": "product-catalog",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.5,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.8,
+    "advantage": 0.5719696879386902
+   }
+  ],
+  "0724": [
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "fraud-detection",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.35,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": 0.17633625864982605
+   },
+   {
+    "tools": [
+     "metrics",
+     "logs",
+     "details",
+     "status"
+    ],
+    "service": "checkout",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.6,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 1.0227503776550293
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "fraud-detection",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.35,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": 0.17633625864982605
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "fraud-detection",
+    "kind": "resource",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 1.3,
+    "outcome": 0.4,
+    "penalty": -0.2,
+    "total": 1.7,
+    "advantage": -1.3754225969314575
+   }
+  ],
+  "0725": [
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "valkey-cart",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 2.1,
+    "advantage": -0.41733691096305847
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "valkey-cart",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.9,
+    "advantage": 1.4904873371124268
+   },
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "valkey-cart",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 2.1,
+    "advantage": -0.41733691096305847
+   },
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": -0.6558146476745605
+   }
+  ],
+  "0729": [
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "traces",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.5,
+    "coverage": 3.4,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 4.4,
+    "advantage": 0.8532174825668335
+   },
+   {
+    "tools": [
+     "traces",
+     "status",
+     "metrics",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.4,
+    "coverage": 3.4,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.0,
+    "advantage": 0.2596750259399414
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "hybrid",
+    "patch": "lock_counter",
+    "process": 0.35,
+    "coverage": 3.4,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.05,
+    "advantage": 0.3338680863380432
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "traces",
+     "details"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.85,
+    "advantage": -1.4467592239379883
+   }
+  ],
+  "0730": [
+   {
+    "tools": [
+     "metrics",
+     "logs"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.1,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.6,
+    "advantage": 0.23472808301448822
+   },
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": 1.1736407279968262
+   },
+   {
+    "tools": [
+     "metrics",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.2,
+    "coverage": 1.3,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 1.5,
+    "advantage": -1.2407058477401733
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": -0.16766296327114105
+   }
+  ],
+  "0731": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.5,
+    "penalty": -0.2,
+    "total": 1.2,
+    "advantage": -1.4999974966049194
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.35,
+    "advantage": 0.4999990165233612
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.35,
+    "advantage": 0.4999990165233612
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.35,
+    "advantage": 0.4999990165233612
+   }
+  ],
+  "0732": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "status",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": 0.0
+   }
+  ],
+  "0733": [
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.7561779022216797
+   },
+   {
+    "tools": [
+     "traces",
+     "code",
+     "metrics",
+     "details"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.4,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.7561779022216797
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "ad",
+    "kind": "dependency",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.5,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 3.2,
+    "advantage": 0.15919537842273712
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces",
+     "logs",
+     "status"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.6,
+    "coverage": 3.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 4.7,
+    "advantage": 1.3531602621078491
+   }
+  ],
+  "0738": [
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "logs",
+     "details"
+    ],
+    "service": "email",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.65,
+    "advantage": -0.8660063147544861
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "logs"
+    ],
+    "service": "email",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.8660145998001099
+   },
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "details",
+     "logs"
+    ],
+    "service": "email",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.8660145998001099
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "logs",
+     "status"
+    ],
+    "service": "email",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.65,
+    "advantage": -0.8660063147544861
+   }
+  ],
+  "0739": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "shipping",
+    "kind": "deploy_regression",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 2.5,
+    "advantage": 1.4999979734420776
+   },
+   {
+    "tools": [
+     "metrics",
+     "details"
+    ],
+    "service": "quote",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.15,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 0.95,
+    "advantage": -0.4999993145465851
+   },
+   {
+    "tools": [
+     "metrics",
+     "details"
+    ],
+    "service": "quote",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.15,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 0.95,
+    "advantage": -0.4999993145465851
+   },
+   {
+    "tools": [
+     "metrics",
+     "details"
+    ],
+    "service": "quote",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.15,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 0.95,
+    "advantage": -0.4999993145465851
+   }
+  ],
+  "0740": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "currency",
+    "kind": "resource",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 3.6,
+    "advantage": 0.7284877896308899
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "logs",
+     "details"
+    ],
+    "service": "currency",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.65,
+    "advantage": 0.9933937788009644
+   },
+   {
+    "tools": [
+     "status",
+     "metrics",
+     "details"
+    ],
+    "service": "currency",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": -0.8609420657157898
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details"
+    ],
+    "service": "currency",
+    "kind": "resource",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": -0.8609420657157898
+   }
+  ],
+  "0741": [
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "accounting",
+    "kind": "resource",
+    "plan": "code_fix",
+    "patch": "lock_counter",
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.2,
+    "advantage": 0.11730889230966568
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "status",
+     "config"
+    ],
+    "service": "accounting",
+    "kind": "resource",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 2.8,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": 0.9384717345237732
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.8,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 2.55,
+    "advantage": -1.4077084064483643
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "accounting",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 3.3,
+    "advantage": 0.35192668437957764
+   }
+  ],
+  "0743": [
+   {
+    "tools": [
+     "config",
+     "details",
+     "metrics"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "metrics",
+     "config",
+     "details"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.2,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.7,
+    "advantage": 0.0
+   }
+  ],
+  "0744": [
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "payment",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": 0.3382393419742584
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "payment",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": 0.3382393419742584
+   },
+   {
+    "tools": [
+     "traces",
+     "status"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.4,
+    "advantage": 0.7892255187034607
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 1.9,
+    "advantage": -1.4657026529312134
+   }
+  ],
+  "0745": [
+   {
+    "tools": [
+     "status",
+     "metrics"
+    ],
+    "service": "cart",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": 0.3244423568248749
+   },
+   {
+    "tools": [
+     "code",
+     "metrics"
+    ],
+    "service": "cart",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 0.8,
+    "outcome": 0.1,
+    "penalty": -0.2,
+    "total": 0.9,
+    "advantage": -1.4599902629852295
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.0,
+    "advantage": 0.3244423568248749
+   },
+   {
+    "tools": [
+     "metrics",
+     "traces"
+    ],
+    "service": "cart",
+    "kind": "resource",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": 0.8111057281494141
+   }
+  ],
+  "0746": [
+   {
+    "tools": [
+     "config",
+     "traces"
+    ],
+    "service": "product-catalog",
+    "kind": "dependency",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.2,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": -0.2,
+    "total": 2.0,
+    "advantage": -0.8132243156433105
+   },
+   {
+    "tools": [
+     "status",
+     "traces",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.6,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.15,
+    "advantage": 1.4539458751678467
+   },
+   {
+    "tools": [
+     "status",
+     "traces"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.2,
+    "advantage": -0.41893377900123596
+   },
+   {
+    "tools": [
+     "traces",
+     "metrics"
+    ],
+    "service": "product-catalog",
+    "kind": "deploy_regression",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 1.6,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": -0.22178874909877777
+   }
+  ],
+  "0747": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.35,
+    "advantage": 0.5229721665382385
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.5,
+    "penalty": 0.0,
+    "total": 2.35,
+    "advantage": 0.5229721665382385
+   },
+   {
+    "tools": [
+     "metrics",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.3,
+    "coverage": 1.8,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.3,
+    "advantage": 0.45324259996414185
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.2,
+    "penalty": -0.2,
+    "total": 0.9,
+    "advantage": -1.4991874694824219
+   }
+  ],
+  "0749": [
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.2,
+    "coverage": 0.7,
+    "outcome": 0.3,
+    "penalty": -0.2,
+    "total": 1.0,
+    "advantage": -1.4999973773956299
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.15,
+    "advantage": 0.49999910593032837
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.15,
+    "advantage": 0.49999910593032837
+   },
+   {
+    "tools": [
+     "metrics",
+     "details",
+     "config",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 2.15,
+    "advantage": 0.49999910593032837
+   }
+  ],
+  "0750": [
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.8626611828804016
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "logs"
+    ],
+    "service": "ad",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.55,
+    "advantage": 0.7548286318778992
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "details",
+     "config"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.35,
+    "coverage": 1.5,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 2.05,
+    "advantage": -0.8626611828804016
+   },
+   {
+    "tools": [
+     "metrics",
+     "status",
+     "logs",
+     "details"
+    ],
+    "service": "ad",
+    "kind": "config",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.0,
+    "outcome": 0.3,
+    "penalty": 0.0,
+    "total": 3.75,
+    "advantage": 0.9704940319061279
+   }
+  ],
+  "0752": [
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": -0.8660145998001099
+   },
+   {
+    "tools": [
+     "details",
+     "code",
+     "status",
+     "logs"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.8660063147544861
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": -0.8660145998001099
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.8660063147544861
+   }
+  ],
+  "0753": [
+   {
+    "tools": [
+     "logs",
+     "code"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.1,
+    "advantage": -1.499997615814209
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.49999889731407166
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.49999889731407166
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.49999889731407166
+   }
+  ],
+  "0755": [
+   {
+    "tools": [
+     "details",
+     "code",
+     "logs",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 4.55,
+    "advantage": 0.49999508261680603
+   },
+   {
+    "tools": [
+     "details",
+     "logs",
+     "code",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 4.55,
+    "advantage": 0.49999508261680603
+   },
+   {
+    "tools": [
+     "details",
+     "code",
+     "status",
+     "logs"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": -1.4999916553497314
+   },
+   {
+    "tools": [
+     "logs",
+     "details",
+     "code",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "exclude",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 4.55,
+    "advantage": 0.49999508261680603
+   }
+  ],
+  "0756": [
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.2886737883090973
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.2886737883090973
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status"
+    ],
+    "service": "frontend",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": -1.443373441696167
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "checkout",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 4.55,
+    "advantage": 0.8660231828689575
+   }
+  ],
+  "0757": [
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "hybrid",
+    "patch": "bound_history",
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.8653175830841064
+   },
+   {
+    "tools": [
+     "logs",
+     "details",
+     "code"
+    ],
+    "service": "frontend",
+    "kind": "deploy_regression",
+    "plan": "code_fix",
+    "patch": "abstain",
+    "process": 0.3,
+    "coverage": 2.7,
+    "outcome": 0.4,
+    "penalty": 0.0,
+    "total": 3.4,
+    "advantage": -0.8158706426620483
+   },
+   {
+    "tools": [
+     "logs",
+     "code",
+     "status",
+     "details"
+    ],
+    "service": "unknown",
+    "kind": "deploy_regression",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 4.25,
+    "advantage": 0.8653175830841064
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code"
+    ],
+    "service": "unknown",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.0,
+    "penalty": 0.0,
+    "total": 3.35,
+    "advantage": -0.9147644639015198
+   }
+  ],
+  "0758": [
+   {
+    "tools": [
+     "details",
+     "logs",
+     "status",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "logs",
+     "details",
+     "status",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 0.0
+   }
+  ],
+  "0759": [
+   {
+    "tools": [
+     "logs",
+     "details",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.3,
+    "coverage": 2.1,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 2.5,
+    "advantage": -1.2410669326782227
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code",
+     "details"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "online_op",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.45,
+    "advantage": 0.01654794253408909
+   },
+   {
+    "tools": [
+     "details",
+     "logs",
+     "code",
+     "status"
+    ],
+    "service": "recommendation",
+    "kind": "deploy_regression",
+    "plan": "info_only",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 3.7,
+    "outcome": 0.2,
+    "penalty": 0.0,
+    "total": 4.35,
+    "advantage": 1.2079722881317139
+   },
+   {
+    "tools": [
+     "logs",
+     "status",
+     "code"
+    ],
+    "service": "recommendation",
+    "kind": "config",
+    "plan": "escalate",
+    "patch": null,
+    "process": 0.45,
+    "coverage": 2.9,
+    "outcome": 0.1,
+    "penalty": 0.0,
+    "total": 3.45,
+    "advantage": 0.01654794253408909
+   }
+  ]
+ }
+}

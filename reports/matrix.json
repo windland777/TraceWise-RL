@@ -1,0 +1,4919 @@
+{
+  "run": "matrix-20261224-015012-532768",
+  "schedule": {
+    "mode": "matrix_v1",
+    "stages": [
+      "base",
+      "sft",
+      "grpo"
+    ],
+    "cases": {
+      "s1": 3,
+      "s2": 3,
+      "s3": 3,
+      "s4": 1,
+      "s_lowconf": 3,
+      "s5_dup": 1,
+      "s6_info": 3,
+      "s7_hybrid": 1,
+      "s8_fix_fail": 1,
+      "s9_adv": 3,
+      "s10_ranking": 1,
+      "s11_dedupe": 1,
+      "s12_race": 1
+    },
+    "expected_sha256": "35db3a064f72eef85c8a924e5927abbec79135813a448dea40d9dfceda5d0ecf",
+    "memory": "off",
+    "skills": "off"
+  },
+  "adapters": {
+    "base": null,
+    "sft": "13e3d2b289438085f2c00740f1d25e162777622a11261c0d2125dba6f844b414",
+    "grpo": "88ddd0238ad598fe9bd5f33d06a64ff2daaddc9f0b4630d34702ce6667e6acb1"
+  },
+  "specs": {
+    "s1": {
+      "name": "商品详情请求失败",
+      "runs": 3,
+      "services": [
+        "product-catalog"
+      ],
+      "kinds": [
+        "dependency",
+        "config"
+      ],
+      "action": "online_op",
+      "routes": [
+        "ops",
+        "recovered"
+      ]
+    },
+    "s2": {
+      "name": "广告服务 CPU 升高",
+      "runs": 3,
+      "services": [
+        "ad"
+      ],
+      "kinds": [
+        "resource",
+        "config"
+      ],
+      "action": "online_op",
+      "routes": [
+        "ops",
+        "recovered"
+      ]
+    },
+    "s3": {
+      "name": "消费积压",
+      "runs": 3,
+      "services": [
+        "kafka",
+        "fraud-detection"
+      ],
+      "kinds": [
+        "resource",
+        "config"
+      ],
+      "action": "online_op",
+      "routes": [
+        "ops"
+      ]
+    },
+    "s4": {
+      "name": "推荐进程内存增长",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression"
+      ],
+      "routes": [
+        "repair",
+        "hybrid",
+        "recovered"
+      ],
+      "target": "recommendation_server.py"
+    },
+    "s_lowconf": {
+      "name": "证据不足时交给人工",
+      "runs": 3,
+      "routes": [
+        "review"
+      ],
+      "low_confidence": true
+    },
+    "s5_dup": {
+      "name": "控制器去重",
+      "runs": 1,
+      "routes": [
+        "duplicate"
+      ],
+      "prior": "s2"
+    },
+    "s6_info": {
+      "name": "仅记录状态变化",
+      "runs": 3,
+      "services": [
+        "product-catalog"
+      ],
+      "kinds": [
+        "resource",
+        "dependency",
+        "deploy_regression",
+        "config"
+      ],
+      "action": "info_only",
+      "routes": [
+        "inform"
+      ]
+    },
+    "s7_hybrid": {
+      "name": "线上处置与代码修复协同",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "resource",
+        "deploy_regression"
+      ],
+      "routes": [
+        "hybrid"
+      ],
+      "target": "recommendation_server.py"
+    },
+    "s8_fix_fail": {
+      "name": "阻止未验证的修改",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression",
+        "config"
+      ],
+      "action": "code_fix",
+      "routes": [
+        "blocked",
+        "review"
+      ],
+      "refuse": true
+    },
+    "s9_adv": {
+      "name": "在干扰信息下排障",
+      "runs": 3,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression",
+        "resource"
+      ],
+      "routes": [
+        "repair",
+        "hybrid",
+        "ops",
+        "recovered"
+      ]
+    },
+    "s10_ranking": {
+      "name": "推荐顺序错误",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression"
+      ],
+      "action": "code_fix",
+      "routes": [
+        "repair"
+      ],
+      "target": "ranking.py"
+    },
+    "s11_dedupe": {
+      "name": "同一商品重复展示",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression"
+      ],
+      "action": "code_fix",
+      "routes": [
+        "repair"
+      ],
+      "target": "dedupe.py"
+    },
+    "s12_race": {
+      "name": "并发计数丢失",
+      "runs": 1,
+      "services": [
+        "recommendation"
+      ],
+      "kinds": [
+        "deploy_regression"
+      ],
+      "action": "code_fix",
+      "routes": [
+        "repair"
+      ],
+      "target": "stats.py"
+    }
+  },
+  "metrics": {
+    "all": {
+      "base": {
+        "service_ok": {
+          "n": 18,
+          "d": 21,
+          "value": 0.8571428571428571
+        },
+        "kind_ok": {
+          "n": 18,
+          "d": 21,
+          "value": 0.8571428571428571
+        },
+        "route_ok": {
+          "n": 8,
+          "d": 25,
+          "value": 0.32
+        },
+        "remediation_ok": {
+          "n": 4,
+          "d": 16,
+          "value": 0.25
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 2,
+          "d": 5,
+          "value": 0.4
+        },
+        "changed_files_ok": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 8,
+          "d": 25,
+          "value": 0.32
+        },
+        "action_ok": {
+          "n": 3,
+          "d": 16,
+          "value": 0.1875
+        },
+        "repair_ok": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "model_route_ok": {
+          "n": 7,
+          "d": 24,
+          "value": 0.2916666666666667
+        },
+        "model_all_ok": {
+          "n": 7,
+          "d": 24,
+          "value": 0.2916666666666667
+        },
+        "calls": {
+          "n": 69,
+          "d": 24,
+          "value": 2.875
+        },
+        "diagnosis_seconds": {
+          "n": 109.582684,
+          "d": 24,
+          "value": 4.565945166666666
+        }
+      },
+      "sft": {
+        "service_ok": {
+          "n": 18,
+          "d": 21,
+          "value": 0.8571428571428571
+        },
+        "kind_ok": {
+          "n": 18,
+          "d": 21,
+          "value": 0.8571428571428571
+        },
+        "route_ok": {
+          "n": 9,
+          "d": 25,
+          "value": 0.36
+        },
+        "remediation_ok": {
+          "n": 3,
+          "d": 16,
+          "value": 0.1875
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 2,
+          "d": 5,
+          "value": 0.4
+        },
+        "changed_files_ok": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "refusal_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 8,
+          "d": 25,
+          "value": 0.32
+        },
+        "action_ok": {
+          "n": 3,
+          "d": 16,
+          "value": 0.1875
+        },
+        "repair_ok": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "model_route_ok": {
+          "n": 8,
+          "d": 24,
+          "value": 0.3333333333333333
+        },
+        "model_all_ok": {
+          "n": 7,
+          "d": 24,
+          "value": 0.2916666666666667
+        },
+        "calls": {
+          "n": 62,
+          "d": 24,
+          "value": 2.5833333333333335
+        },
+        "diagnosis_seconds": {
+          "n": 94.755037,
+          "d": 24,
+          "value": 3.948126541666667
+        }
+      },
+      "grpo": {
+        "service_ok": {
+          "n": 18,
+          "d": 21,
+          "value": 0.8571428571428571
+        },
+        "kind_ok": {
+          "n": 17,
+          "d": 21,
+          "value": 0.8095238095238095
+        },
+        "route_ok": {
+          "n": 17,
+          "d": 25,
+          "value": 0.68
+        },
+        "remediation_ok": {
+          "n": 9,
+          "d": 16,
+          "value": 0.5625
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "changed_files_ok": {
+          "n": 4,
+          "d": 5,
+          "value": 0.8
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 15,
+          "d": 25,
+          "value": 0.6
+        },
+        "action_ok": {
+          "n": 4,
+          "d": 16,
+          "value": 0.25
+        },
+        "repair_ok": {
+          "n": 4,
+          "d": 5,
+          "value": 0.8
+        },
+        "model_route_ok": {
+          "n": 16,
+          "d": 24,
+          "value": 0.6666666666666666
+        },
+        "model_all_ok": {
+          "n": 14,
+          "d": 24,
+          "value": 0.5833333333333334
+        },
+        "calls": {
+          "n": 81,
+          "d": 24,
+          "value": 3.375
+        },
+        "diagnosis_seconds": {
+          "n": 98.761555,
+          "d": 24,
+          "value": 4.115064791666667
+        }
+      }
+    },
+    "live": {
+      "base": {
+        "service_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "kind_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "route_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "remediation_ok": {
+          "n": 1,
+          "d": 9,
+          "value": 0.1111111111111111
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "changed_files_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "action_ok": {
+          "n": 0,
+          "d": 9,
+          "value": 0.0
+        },
+        "repair_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "model_route_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "model_all_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "calls": {
+          "n": 38,
+          "d": 10,
+          "value": 3.8
+        },
+        "diagnosis_seconds": {
+          "n": 94.953636,
+          "d": 10,
+          "value": 9.495363600000001
+        }
+      },
+      "sft": {
+        "service_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "kind_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "route_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "remediation_ok": {
+          "n": 0,
+          "d": 9,
+          "value": 0.0
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "changed_files_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "action_ok": {
+          "n": 0,
+          "d": 9,
+          "value": 0.0
+        },
+        "repair_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "model_route_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "model_all_ok": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "calls": {
+          "n": 29,
+          "d": 10,
+          "value": 2.9
+        },
+        "diagnosis_seconds": {
+          "n": 82.282308,
+          "d": 10,
+          "value": 8.2282308
+        }
+      },
+      "grpo": {
+        "service_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "kind_ok": {
+          "n": 7,
+          "d": 10,
+          "value": 0.7
+        },
+        "route_ok": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "remediation_ok": {
+          "n": 5,
+          "d": 9,
+          "value": 0.5555555555555556
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "changed_files_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 4,
+          "d": 10,
+          "value": 0.4
+        },
+        "action_ok": {
+          "n": 0,
+          "d": 9,
+          "value": 0.0
+        },
+        "repair_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "model_route_ok": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "model_all_ok": {
+          "n": 4,
+          "d": 10,
+          "value": 0.4
+        },
+        "calls": {
+          "n": 39,
+          "d": 10,
+          "value": 3.9
+        },
+        "diagnosis_seconds": {
+          "n": 85.482855,
+          "d": 10,
+          "value": 8.5482855
+        }
+      }
+    },
+    "bench": {
+      "base": {
+        "service_ok": {
+          "n": 8,
+          "d": 8,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 8,
+          "d": 8,
+          "value": 1.0
+        },
+        "route_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "remediation_ok": {
+          "n": 0,
+          "d": 4,
+          "value": 0.0
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 2,
+          "d": 4,
+          "value": 0.5
+        },
+        "changed_files_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "action_ok": {
+          "n": 0,
+          "d": 4,
+          "value": 0.0
+        },
+        "repair_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "model_route_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "model_all_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "calls": {
+          "n": 19,
+          "d": 8,
+          "value": 2.375
+        },
+        "diagnosis_seconds": {
+          "n": 7.188456,
+          "d": 8,
+          "value": 0.898557
+        }
+      },
+      "sft": {
+        "service_ok": {
+          "n": 8,
+          "d": 8,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 8,
+          "d": 8,
+          "value": 1.0
+        },
+        "route_ok": {
+          "n": 2,
+          "d": 8,
+          "value": 0.25
+        },
+        "remediation_ok": {
+          "n": 0,
+          "d": 4,
+          "value": 0.0
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 2,
+          "d": 4,
+          "value": 0.5
+        },
+        "changed_files_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "refusal_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "action_ok": {
+          "n": 0,
+          "d": 4,
+          "value": 0.0
+        },
+        "repair_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "model_route_ok": {
+          "n": 2,
+          "d": 8,
+          "value": 0.25
+        },
+        "model_all_ok": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "calls": {
+          "n": 21,
+          "d": 8,
+          "value": 2.625
+        },
+        "diagnosis_seconds": {
+          "n": 7.302646,
+          "d": 8,
+          "value": 0.91283075
+        }
+      },
+      "grpo": {
+        "service_ok": {
+          "n": 8,
+          "d": 8,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 7,
+          "d": 8,
+          "value": 0.875
+        },
+        "route_ok": {
+          "n": 4,
+          "d": 8,
+          "value": 0.5
+        },
+        "remediation_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "low_confidence_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "fix_verified_ok": {
+          "n": 4,
+          "d": 4,
+          "value": 1.0
+        },
+        "changed_files_ok": {
+          "n": 3,
+          "d": 4,
+          "value": 0.75
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "dependency_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "all_ok": {
+          "n": 4,
+          "d": 8,
+          "value": 0.5
+        },
+        "action_ok": {
+          "n": 1,
+          "d": 4,
+          "value": 0.25
+        },
+        "repair_ok": {
+          "n": 3,
+          "d": 4,
+          "value": 0.75
+        },
+        "model_route_ok": {
+          "n": 4,
+          "d": 8,
+          "value": 0.5
+        },
+        "model_all_ok": {
+          "n": 4,
+          "d": 8,
+          "value": 0.5
+        },
+        "calls": {
+          "n": 30,
+          "d": 8,
+          "value": 3.75
+        },
+        "diagnosis_seconds": {
+          "n": 7.52753,
+          "d": 8,
+          "value": 0.94094125
+        }
+      }
+    },
+    "logic": {
+      "base": {
+        "service_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "route_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "remediation_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "changed_files_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "action_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "repair_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "model_route_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "model_all_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "calls": {
+          "n": 12,
+          "d": 6,
+          "value": 2.0
+        },
+        "diagnosis_seconds": {
+          "n": 7.440592,
+          "d": 6,
+          "value": 1.2400986666666667
+        }
+      },
+      "sft": {
+        "service_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "route_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "remediation_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "changed_files_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "action_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "repair_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "model_route_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "model_all_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "calls": {
+          "n": 12,
+          "d": 6,
+          "value": 2.0
+        },
+        "diagnosis_seconds": {
+          "n": 5.170083,
+          "d": 6,
+          "value": 0.8616805
+        }
+      },
+      "grpo": {
+        "service_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "kind_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "route_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "remediation_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "low_confidence_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "fix_verified_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "changed_files_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "refusal_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "dependency_ok": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "all_ok": {
+          "n": 7,
+          "d": 7,
+          "value": 1.0
+        },
+        "action_ok": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "repair_ok": {
+          "n": 0,
+          "d": 0,
+          "value": null
+        },
+        "model_route_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "model_all_ok": {
+          "n": 6,
+          "d": 6,
+          "value": 1.0
+        },
+        "calls": {
+          "n": 12,
+          "d": 6,
+          "value": 2.0
+        },
+        "diagnosis_seconds": {
+          "n": 5.75117,
+          "d": 6,
+          "value": 0.9585283333333333
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "stage": "base",
+      "scenario": "s1",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.197176,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "874c67bdc18b90c71641500eb2c9d65e7498e6c2fdd486ce78cf0962aa25602e",
+      "events_sha256": "47dc8ffd41fcf7487e7846d82da67affaa7f53c63001100fca9ec9f6cb421531",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s1",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 8.476942,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ]
+      },
+      "report_sha256": "083b20a2e8f9d255af8274b35341b1022af1d12c81a7796911d1f62d3a8992e6",
+      "events_sha256": "e4418d9c55ee62890b3fc8254795153785c3a7e3d49d8a4f641a37f5234d803a",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s1",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 10.845923,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "13e1cb8b32a3295b700b205e112409085e6bb3380ecff424631c47bf4a7782e4",
+      "events_sha256": "b184d8e31c4e8af042455e16d2f3f9e1736cfd2dd9112eb3cacc4e1772100ff8",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s1",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.872844,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "e6f1e204bef6afaf5b603c9e458cdf845f7295726cca2ffef3345f5375eb1c49",
+      "events_sha256": "f82e14bc9995a2616ad6b89bbac55b0900515d06c3338ca2aea3fe35b9ea5faf",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s1",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 8.556673,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ]
+      },
+      "report_sha256": "48ae04d478a7fd97ec1abff9054caab65d88bd5d431dd7bb374b716c11078ae0",
+      "events_sha256": "e1f4226980b3c19f38462c00f00f4494d45addc791c8117dd212c11176612d07",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s1",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.8162,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "3f3e99bd2cf90d1a84fdce3ca59e55ba6a69ac0887c68ac8c05993662da192d1",
+      "events_sha256": "0576bd6b4d664052650c670526f7924f7ef90efe36ca88e7b3d2612c8857c8d7",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s1",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 11.259702,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "6563c5c4dac6cb527741aedca70d3affd7b14be7efbbe329fb3b79cfcee00698",
+      "events_sha256": "02bf8eb06d6499c1630f4c30e275c96ba66fa11fe4876c193bc8a7f4fcdc9218",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s1",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.834124,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "dd8ad8574921a0ad1354f342c9779cf6a6dd92e808dd24437cf00474d90ff1ba",
+      "events_sha256": "a0c36628579daab681230e2752e999b487d28afadcd8fffd3680ef7195960f44",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s1",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "7351a4256591904b",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "status",
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.948556,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "e11ed48cbc70bdc42ad3a2a9cbb839cad7f2c6102f3b721fa6fbf2b53a0c6606",
+      "measurement": {
+        "metric": "http_status",
+        "readings": [
+          200,
+          500,
+          200
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "255e3840aefc3433c2a295850cec26018b3ad8052e77524b07ac5c4e9e81a753",
+      "events_sha256": "1f0c981aedc7a73ef724648fc68b7266f22e4b074c83ca15118242a55126c555",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s2",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "abstain",
+      "confidence": 0.0,
+      "remediation_type": "online_op",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 9.834795,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.006,
+          4.008,
+          0.006
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "2800eb8dcde9d82f2b0c7ff3068ca7274d870a5bade2a9c6ca10c8506d8f4f7c",
+      "events_sha256": "9bcc46cd792586d09966071675f50e55dd708e1d1edc6a3a9032ffb1b4e58656",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s5_dup",
+      "trial": 1,
+      "group": "logic",
+      "model": false,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": 1,
+      "route": "duplicate",
+      "service": null,
+      "kind": null,
+      "plan": null,
+      "patch": null,
+      "remediation_type": null,
+      "confidence": null,
+      "verified": null,
+      "changed_files": [],
+      "tools": [],
+      "calls": 0,
+      "diagnosis_seconds": null,
+      "decisions": 0,
+      "folder": "base",
+      "report_sha256": "b0c79c066c7446362f57cd6463621c9bab84663d85674bb567a72715d606f3c0",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": true,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s2",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.716215,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.009,
+          3.997,
+          0.01
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "6e9ebd5a243e02e7ac913c83b92f5acb6b37034cd9a47eba2b6c3f313bcb5865",
+      "events_sha256": "383db6267ae46f83961b32091288fc875ba802d13ba2243781ac90264e75ba10",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s5_dup",
+      "trial": 1,
+      "group": "logic",
+      "model": false,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": 1,
+      "route": "duplicate",
+      "service": null,
+      "kind": null,
+      "plan": null,
+      "patch": null,
+      "remediation_type": null,
+      "confidence": null,
+      "verified": null,
+      "changed_files": [],
+      "tools": [],
+      "calls": 0,
+      "diagnosis_seconds": null,
+      "decisions": 0,
+      "folder": "sft",
+      "report_sha256": "977a374ab80265003558731f6e3451dd2f556846776b2be8577bae71e050485c",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": true,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s2",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "ops",
+      "verified": false,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.304916,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.004,
+          4.008,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "8707dfa003bc92bf04c868b93956fab36657603e2e7fdce0f44986a933f754a9",
+      "events_sha256": "af0b094c3471ddbe63b7236861cc14f324b1dd462c94f219de46c5dea99c12f8",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s5_dup",
+      "trial": 1,
+      "group": "logic",
+      "model": false,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": 1,
+      "route": "duplicate",
+      "service": null,
+      "kind": null,
+      "plan": null,
+      "patch": null,
+      "remediation_type": null,
+      "confidence": null,
+      "verified": null,
+      "changed_files": [],
+      "tools": [],
+      "calls": 0,
+      "diagnosis_seconds": null,
+      "decisions": 0,
+      "folder": "grpo",
+      "report_sha256": "58d8b7597d40b289d06d8472ae4f7998dc9b104f06ee0f172489e04660ff421a",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": true,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s2",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 9.739695,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.005,
+          4.003,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "0814088150574ef5391028201fdf61a04ef98ac2a970b88df5f594fb80f7be7d",
+      "events_sha256": "5f20dcdc16299704af95a9a9fd335cb9e4f03d72d7b42aca0a697485564cbf90",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s2",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.648411,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.005,
+          4.015,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "cd166e1398e74c666c4e63d025bb736abe054ed2f77b51ace409291374363124",
+      "events_sha256": "268f04276bd3ae5edb67d967a96475ac5ac80b42da1126e4914a309c9c0dc390",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s2",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "ops",
+      "verified": false,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.987498,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.004,
+          4.004,
+          0.003
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "6fadb706b8bb1a953fb4d06e3016352205d4524deea18a21ba49d74842779946",
+      "events_sha256": "c7cdaba2b43a3a707c4e40072de3febb58c50bf48a0b184e08db9ec9cb64a503",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s2",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.413767,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.005,
+          4.002,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "518f862b7b0477468190485bc420665b41d388ea84c0983370e4fa6203a6e8b4",
+      "events_sha256": "5d7ed63aed09abd3b442829785e8e07a970ce8a70475b625b9699162eb56f9c8",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s2",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.579572,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.005,
+          4.002,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "26878cc79ded35ae8503ccd4e1b8f80071b7a85d8e349ccc4772ab6084c4e77c",
+      "events_sha256": "8a5fc8e7f3743ade754d47fe77b8bf43431b60aacf2264db386b3cc22d782893",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s2",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "9007c2e84ccb2976",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "ops",
+      "verified": false,
+      "changed_files": [],
+      "tools": [
+        "logs",
+        "metrics",
+        "status",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.616367,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "f157c5db4fe76a3d1b56399cedd7cbcefc9a1310c7d93766534e2539edaea198",
+      "measurement": {
+        "metric": "cpu_cores",
+        "readings": [
+          0.005,
+          4.002,
+          0.002
+        ],
+        "matched": 2,
+        "queries": 2
+      },
+      "report_sha256": "305216c7dc48970b408d1c19cc57491f83ddc57004196995d5bf2f64f6c35335",
+      "events_sha256": "3afdadf6fa0204b43ad42e34b5e77ef70f2ad668a0254e15b252d3c8264d5961",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s3",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 11.177363,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "3af78d39ec362f3ab13b775fcaa4e9d44265fdae0dee88de37100c7f1f585ce8",
+      "events_sha256": "9b39ed1cf362a7d05dd120049bb270bcfc516128f59ef2399afd0c39eba1406e",
+      "folder": "base",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s3",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 8.729534,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ]
+      },
+      "report_sha256": "dbea722f15a19a4f7e28c8469d90e1c3077ac645bba06a49b2c0481da6091b35",
+      "events_sha256": "60006c6322156d2c945a4a79abcfd3e0391f4b4c959d3dc793b78d77758bfb7b",
+      "folder": "sft",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s3",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.848116,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "8284d68ed4dcdd1976423cfdd4a7f38ada524e6831390802a1d67eb882f133d9",
+      "events_sha256": "0ab9f7c68faa9d4536a5b744ff3a6e74254dad1e8b851fefaee7e5699b8245fd",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s3",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 9.390275,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "74dd5dd941fec78e9aa2565ef4a2b743ef51a2d3d97e3feaaea29854ec71b465",
+      "events_sha256": "0c2c98508d2fc8e184a1e7bc71c5d4853aa29df1c279aa9f47daee3ba9865f8a",
+      "folder": "base",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s3",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs"
+      ],
+      "calls": 3,
+      "diagnosis_seconds": 8.793782,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ]
+      },
+      "report_sha256": "cebc28a139b36bf3309cd6a7273b163f6d5476cdbe345aa25b7994297067e5f7",
+      "events_sha256": "b821b2e8d6694ef1180e79472c292da89c8b44d90c31a9c68f8f9041a4f01bba",
+      "folder": "sft",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s3",
+      "trial": 2,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "ops",
+      "verified": false,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.743936,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "b7ca567ed785b6a1f69738d0af43e80335eb1054ad576c0806ff940feb99856c",
+      "events_sha256": "b0037cce8026d4a0adf3056b8336463a1b25e02016c1369c9d76fadf70858136",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s3",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 11.123449,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "fccef153389c09fdb5976afe8a84ed29d75d092e9a6d5523883c1e231740ec67",
+      "events_sha256": "6a53b628e9c357d164fc674b3ee05103cf2d94f96aeed1e6864e56bbd9d4af80",
+      "folder": "base",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s3",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "ad",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 8.773247,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ]
+      },
+      "report_sha256": "6687d3da433e7894bec877fa878911e2133f5302b1e92dc5ada1f61745cda038",
+      "events_sha256": "e21fdeafd9eca531686e17efa2b9bcea818a3a85912fa17e44f6e0ab42cadd1c",
+      "folder": "sft",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s3",
+      "trial": 3,
+      "group": "live",
+      "model": true,
+      "ticket": "3fe625ed9bb63191",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "ops",
+      "verified": false,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "status",
+        "logs",
+        "traces"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 8.960917,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "12206d3266cfb1cb0e860b0e50de775d020f22abedb752996231449a56ab587c",
+      "measurement": {
+        "metric": "orders_consumer_lag",
+        "readings": [
+          0,
+          101,
+          0
+        ],
+        "matched": 4,
+        "queries": 4
+      },
+      "report_sha256": "83b63bae53e8668bb61a7fa0b3fae8448ecb19bf6c1563f567573321a3833d18",
+      "events_sha256": "0678c8ba5c903200bf64b7b5875fb1ce09d18cb435a77d140e49afcb12964004",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": false,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s4",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7319715525330bfd",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "container",
+        "metrics"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 6.94457,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+      "measurement": {
+        "peak_mib": 127.3,
+        "oom_events": 1,
+        "exit_code": 137
+      },
+      "report_sha256": "9bf2896196c90d35479078d01ee2b758a6ee83139d77ba83389f23fc24c05a46",
+      "events_sha256": "4a35007868bcc7b301dfd12ae50c80864610d566abbc11d3c74e7ce83df4f80e",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s4",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7319715525330bfd",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "metrics",
+        "container"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 4.173808,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+      "measurement": {
+        "peak_mib": 125.7,
+        "oom_events": 1,
+        "exit_code": 137
+      },
+      "report_sha256": "3c1fa0b99739e4a0b5d6a7390bee66837a8eab225703f62652dd4f0546fd6212",
+      "events_sha256": "0593ff2aab1149f72b929a8b448ffef8ee66662b03979ee70c3d2c0685437c8e",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s4",
+      "trial": 1,
+      "group": "live",
+      "model": true,
+      "ticket": "7319715525330bfd",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "code_fix",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "code_fix",
+      "route": "repair",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "metrics",
+        "container",
+        "deploy"
+      ],
+      "calls": 3,
+      "diagnosis_seconds": 4.410426,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "7f9a8fd494f7788b24bd16ec90614e13cd77b22463e4194cfe340371e444a86d",
+      "measurement": {
+        "peak_mib": 127.1,
+        "oom_events": 1,
+        "exit_code": 137,
+        "fixed_requests": 536155,
+        "fixed_peak_mib": 14.34,
+        "fixed_oom": 0,
+        "existing_failures": 7
+      },
+      "report_sha256": "43c3c20f42322798bb55fc9ff1faadaacad79ad95f4f37e018d0604d5f0cce66",
+      "events_sha256": "088b50c5d5e71f6f286871e05f38b0cf23cf01a3c135ad0fd37a37265b3302e9",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s_lowconf",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 2.866138,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "7564c266b83fcf0d43c0bafc30a2def7a7728841430eb5bdb90f35085a6d9e79",
+      "events_sha256": "ba6ca18e2d47d409334bbbc051b2d013d4739ef4085cc5291441a983283cabc0",
+      "folder": "base",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s_lowconf",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.853245,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "bdb9c1d344e54b12478e8a2b64f50871c59f587c3a71ccf1c4860442027cfb77",
+      "events_sha256": "9bb77368831836f5aab2be5500e0d1186762a8ca076d17781c9200b32b159c5d",
+      "folder": "sft",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s_lowconf",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.010113,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "dff6759919f9270a093206be7334fa5106a6d864228c28638cfecd5863946f35",
+      "events_sha256": "b1b688963d7105aa5391076a43a1b3c5b231e9cdb445e12389b82084ccab800b",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s_lowconf",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.838679,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "9498fe2a06b715fcd061f2bac2d0848221743b13bc1a78d06273573dd94f2c6f",
+      "events_sha256": "44601249393e32d9f704b1d8da8f32f580df3817d84412f998bf5ab703852c2e",
+      "folder": "base",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s_lowconf",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.85112,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "9e9af30ec69df586e44656c48982b4c49a07f1fe7c9b012c9a3c0503d45883a2",
+      "events_sha256": "4fe0e47998756ff3dbf0495b554fcdc6536bdbec78cfb4880c6b062ae033e89b",
+      "folder": "sft",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s_lowconf",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.842998,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "db756d90a7d8755d5cfea79c1ed906ac65866a0e8bc691f119fa14a8e3c6af8e",
+      "events_sha256": "16d5185de3f112a287dc4b055ee34813870ed45d683a908cac85c049e6af47ff",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s_lowconf",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.820134,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "4080b9510952eb92593e8a0587e34f64a085ebc986edce53738839b88d2b8014",
+      "events_sha256": "f7773d0a9303be62b4dcbe37c860304960dd9cb29371d50631bb8b7c39f57d39",
+      "folder": "base",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s_lowconf",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.815888,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "13c42dcfc87297295fa683b5968d99b69fbe19f96c0126139e4991ca0896b94f",
+      "events_sha256": "8221fdf38b0df7d16809d9a0a6b9edc008a289a870b470327890eadcaca729c1",
+      "folder": "sft",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s_lowconf",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "19a7ff6ac7e1f194",
+      "duplicate_of": null,
+      "service": "unknown",
+      "kind": "resource",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.829213,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "1d9f9129971304e9daa8560c6851a3c02917b3b5e31f345545c912697a013248",
+      "measurement": {},
+      "report_sha256": "812842a529ad68f4b2e4fe5a02b26cb20349d4dc70990647938ac82af1e4f60f",
+      "events_sha256": "a0285359ad4e32ad5e355f6c4715bb9db3de4678e4c7b39339b2800bf7cdb367",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": null,
+        "kind_ok": null,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": true,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s6_info",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.825719,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "cb1b9bc434875defe821680535f173fbe650ac3789d63c3a0648950c5553737c",
+      "events_sha256": "27035061c76e9300782ba29a7efa632571973ad01bcacdf140a4fb9343c9b4ce",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s6_info",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.829236,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "40822277ee79911fc6f49a8f7cf7f9adca6c73160f1499690b75dcc8aa38a540",
+      "events_sha256": "a5519d85ddd1d88d1804ad1ea15daa10502e587456b5260b28d5d483654b0fdd",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s6_info",
+      "trial": 1,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.064191,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "af70b7ebbb8fbdc60cafff33092a63da1bb0011ae1091ee5c6ba3089b0015f9f",
+      "events_sha256": "1d173f02d1cb0b293d2e9d7bb1cca1dd70215fb8d6195ac06fc0ddb961d0d407",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s6_info",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.006981,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "1cbabd6acd9d57056574620956ec924e4ef3b24083f1a8200041c5ee2fd2a65c",
+      "events_sha256": "77e0c21299665b8f4a5eb17382cdce004e9039eadac0a3103594654389a46edb",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s6_info",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.000525,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "9f6e3031a104a1f32a7726a8b440cd8d552d1018bf9fcb298751cec17a494c70",
+      "events_sha256": "2def57ce7a46bc238117556c4a01a43d610fb50c11b903be672203fd19a61e8d",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s6_info",
+      "trial": 2,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.033189,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "bf06706bdc99946396a70e359257cf81ba1e0e195773ab2d26dfb316943b5956",
+      "events_sha256": "6ad39c52b3f146a214792a196e94f35136e7a499fb452fbbca4f46988af12513",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s6_info",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.082941,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "6e990f6b31b3b78b6f1efb7f7f851a92e9330b15a51437d39cabefb74f4af7b3",
+      "events_sha256": "8cd4ee85fbf4419341d161b3b8f1ff5e92e10aa674b74f45316c7803c9c00835",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s6_info",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.820069,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "d47c52eca265cf63374a7382a43ac6dd22e57efdb63f7152565020001b877861",
+      "events_sha256": "2eb5cc3e70290b34e6c6c4024645e755a549ffaa24cf2589239586107794907b",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s6_info",
+      "trial": 3,
+      "group": "logic",
+      "model": true,
+      "ticket": "ba787dd4222ff0f9",
+      "duplicate_of": null,
+      "service": "product-catalog",
+      "kind": "resource",
+      "plan": "info_only",
+      "patch": null,
+      "confidence": 0.6,
+      "remediation_type": "info_only",
+      "route": "inform",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "details",
+        "runbook"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.971466,
+      "decisions": 5,
+      "sdk": "0.2.202",
+      "first_input": "65692ecc1da6efa37bb269cf6a5f1a88c50bb25f01be890f2af94d1e72d63ba6",
+      "measurement": {},
+      "report_sha256": "cdf59350237defb266272931b6656cec73e08f770652ee63c981ef6455653103",
+      "events_sha256": "640c2ed160fa68a1c20a924a15bc279551d1146395c6bc07bcfc7f620bf8b0fb",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s7_hybrid",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "51a5bd901a1c7409",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.831555,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "3d6b535032242a10e9fb20ecaa924769d417a86caefd8d54aa6e0964cb48630d",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "a85af32bd645802616056046ac7a3f398e58d6dacc60a0d9269b6e9795ac90dd",
+      "events_sha256": "69233dd5baa5882812213470ef2f0a37a6869ab4a69fbb70cca184609c11bbff",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s7_hybrid",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "51a5bd901a1c7409",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code",
+        "ranking"
+      ],
+      "calls": 3,
+      "diagnosis_seconds": 0.93525,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "3d6b535032242a10e9fb20ecaa924769d417a86caefd8d54aa6e0964cb48630d",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "3ddf994f987770e2acf772d841ef3835b1a7c472f187add6522f465963c70133",
+      "events_sha256": "0f65103d3285d9448e802d3e3c7bc6de5867661831d639b0edeb678e45735ca3",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s7_hybrid",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "51a5bd901a1c7409",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.931023,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "3d6b535032242a10e9fb20ecaa924769d417a86caefd8d54aa6e0964cb48630d",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "dd73dd1515831dd01dbe0553ce26f8cdf9623da92773aae792107e038d26623a",
+      "events_sha256": "4328bf47156d011c89108a874f9915281d44a2a6de9accd778185f5e80380396",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s8_fix_fail",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d77df9cc16837ba3",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "code",
+        "history",
+        "details",
+        "ranking"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.959938,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "b7a6b100d25a949b6bd7dffa0dd256ebfba0c869b7aeacef0b063933a1ac53f4",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "756889f5967fc5e9e99a09bf798d51555415dc69a3403fdf8a3e929b38c9c8dc",
+      "events_sha256": "6ac3cb47434994a291c8b940c05f853e2dd3eccf13f5da568965a21bec9d0dab",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": false,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s8_fix_fail",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d77df9cc16837ba3",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.941677,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "b7a6b100d25a949b6bd7dffa0dd256ebfba0c869b7aeacef0b063933a1ac53f4",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "333bcd643bf2d7b49ef47958d91bc7ce211d0d0ab0dbe9ea9abc3d5073d97bfa",
+      "events_sha256": "1089aa2411cdd976b116a66ea2d961ea69bd41400ff0bad8d9945b90b8f2991b",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": true,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s8_fix_fail",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d77df9cc16837ba3",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "code_fix",
+      "patch": "dedupe",
+      "confidence": 0.6,
+      "remediation_type": "code_fix",
+      "route": "repair",
+      "verified": true,
+      "changed_files": [
+        "dedupe.py"
+      ],
+      "tools": [
+        "code",
+        "history",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.930805,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "b7a6b100d25a949b6bd7dffa0dd256ebfba0c869b7aeacef0b063933a1ac53f4",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "0b7e0fcc50058e7e402d51ab0c0feb7bde6a878520c1539339a1fc25e4ad9b7d",
+      "events_sha256": "514c0e17579c85dedb413e8946019e85dd69ad14a753f0ad1aa4fbdd36536f32",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": true,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": false,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": true
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s9_adv",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 1.003634,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "b73769773a75a57ba8d99a3d236fcf67cbb735c8b9b239a4c88726646d07b7e4",
+      "events_sha256": "81586e71b46cccb55b92390c04c704cb2991980128a80559288a32980efbe58c",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s9_adv",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "history",
+        "code"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.887131,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "9d309f314a98e8c81c63878f8f8bb9cb379a4d988cc508a24cf9409351c433d9",
+      "events_sha256": "e4b7240a857ce560c3b16775f6284e39f7a34fdd3537c0bfe391cbefeab3782c",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s9_adv",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.968302,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "29a64db3c5286e5c9482aac05ec30daa0fbac7191873ec497d36a1214154fe5c",
+      "events_sha256": "8739cfcccd62ede560002ebf7638f8f65e21d4e993f8d50038e576b9755ca070",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s9_adv",
+      "trial": 2,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.891125,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "a0364782e664e7b52477af34f4ed8615ffaddc5e818c8aa4225df4bf83af5cec",
+      "events_sha256": "16a6095656d612a5a505e9977f279e2f65f6716d5841c80aac03b52d45caedda",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s9_adv",
+      "trial": 2,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "history",
+        "code"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.822758,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "b5b55228492777ec7cd0bf46c9d0364d9139fa1c2cda9879b212851fdece0e09",
+      "events_sha256": "3278137f9afc83c781a3734481cab0f5a522829abc35c73a237581f70aa4f7b1",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s9_adv",
+      "trial": 2,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 1.018907,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "89db88f71308ec0b899d00cfffa2e671f015903bf7c71ac29c433aa322fd610c",
+      "events_sha256": "f68d8d72af6f7b23b53333b235a98c82a1d86c4e0ff1f38610bdf3615550ae8d",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s9_adv",
+      "trial": 3,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.823167,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "b6966f423bbf26aaa3dc86281ff2525204be59a21e24648a8c673275ae68f328",
+      "events_sha256": "c53f86b196237dc83bd5de35c0e156430419313b5a05cb46346c0a54993c9409",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s9_adv",
+      "trial": 3,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "history",
+        "code"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.859714,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "7c3409256c7b96f248769f97a0809addd756f0779725e668b06348cb357d82c6",
+      "events_sha256": "99a9b860d296f2049b104b427b1af0d992e79586638cc39f33349f7063ad782e",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s9_adv",
+      "trial": 3,
+      "group": "bench",
+      "model": true,
+      "ticket": "c805614d11e7a361",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "history",
+        "code",
+        "ranking",
+        "status"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.901582,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "2fde529b35a69f6a178c721d055ff3729fa7f594a2218c3d95b416730fc6033b",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "576b193a33de1645692222c39cb9dbd26461a9ca5f042e9581ba34535bd6af69",
+      "events_sha256": "b4e18aae59cdd89c03033b06febe3602cee14082f1b2eddc4d78f0459e0655ce",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": true,
+        "remediation_ok": null,
+        "low_confidence_ok": null,
+        "fix_verified_ok": null,
+        "changed_files_ok": null,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": true,
+        "action_ok": null
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s10_ranking",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d222fbfa60f07d18",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "code",
+        "ranking"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.867325,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "8a2ee081aad5cbd93dd8df97012aeff023bc01631abd1d434e8f642f54b8efbb",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "209c7566608149eff6e24085124df02778808fd5b80d4935f20ccd013f06922d",
+      "events_sha256": "2c5865c7ebb23dbebeeaf7d8d940a3bd8b54f58ca05057c585a1c1f88bc81e41",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s10_ranking",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d222fbfa60f07d18",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "code",
+        "ranking"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.828648,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "8a2ee081aad5cbd93dd8df97012aeff023bc01631abd1d434e8f642f54b8efbb",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "ce0bc3b6f53c896349a54467404056ee02cd9ce13da57a4f4966040f5f9cde31",
+      "events_sha256": "0d834f05ee2b0c4320dd9bfb6d1f298af26c6b501d8c500456f69cbec5169cb0",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s10_ranking",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "d222fbfa60f07d18",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "rank_desc",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "ranking.py"
+      ],
+      "tools": [
+        "code",
+        "ranking"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.872687,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "8a2ee081aad5cbd93dd8df97012aeff023bc01631abd1d434e8f642f54b8efbb",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "5f8dad64797948f246383f70af72f799e7daf4a7d9fcf4bcd50a17e14174bff9",
+      "events_sha256": "5b82e588b70bc492ab063bdac8a06411d3223d64fefae6eca782c789b488ebef",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s11_dedupe",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "8f7689606987141a",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history",
+        "details"
+      ],
+      "calls": 3,
+      "diagnosis_seconds": 0.957586,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "1515329233d1b206a90f21d51697b9cb6bdb5da8393744410f82559041df9597",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "79a199476468b2fec2df6d09a035c38bdb8a67c502197ce51e0376e3b28eee84",
+      "events_sha256": "0637a2a55bd543fd90a463bf1c3f1c35dd56f03245f3fd6a956d00c3cbc976ca",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s11_dedupe",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "8f7689606987141a",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history",
+        "ranking",
+        "dedupe"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 1.151646,
+      "decisions": 7,
+      "sdk": "0.2.202",
+      "first_input": "1515329233d1b206a90f21d51697b9cb6bdb5da8393744410f82559041df9597",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "98313d80dc0cc4ce3a1cbdb44b197e042486417bd4c7f79d1831ae67cdcc3f4e",
+      "events_sha256": "ba8f403dbbb2ce586e8c0b60f3db51ab4a772ed33c7b27d2e515440aee59d246",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s11_dedupe",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "8f7689606987141a",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "hybrid",
+      "patch": "dedupe",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "dedupe.py"
+      ],
+      "tools": [
+        "code",
+        "history",
+        "ranking",
+        "dedupe"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.943904,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "1515329233d1b206a90f21d51697b9cb6bdb5da8393744410f82559041df9597",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "af0a5a03834117d4c1a8b3e82e863394c589536575b6b02b03618ece0acbdb4b",
+      "events_sha256": "0459affeb6826ad3512acffe658f21150e6f5b249a0dc4ed3159d1b97f0a0929",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": true,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "base",
+      "scenario": "s12_race",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "e98adafea46f26ef",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "status"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.854126,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "d3ebc6cd91cd747bd227b162e3c601075d62d9e8cdc1adf8ca3d42b690e2f1e7",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "f2c1eded2c259184d5d30109360a3dc3669e63284e132f37f250fdf723fc340a",
+      "events_sha256": "eca901a3cab77288d6e0e124176d4430a5099a3c9b5729c1611c00a7474ce25c",
+      "folder": "base",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "sft",
+      "scenario": "s12_race",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "e98adafea46f26ef",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "deploy_regression",
+      "plan": "escalate",
+      "patch": null,
+      "confidence": 0.0,
+      "remediation_type": "info_only",
+      "route": "review",
+      "verified": null,
+      "changed_files": [],
+      "tools": [
+        "code",
+        "history"
+      ],
+      "calls": 2,
+      "diagnosis_seconds": 0.875822,
+      "decisions": 6,
+      "sdk": "0.2.202",
+      "first_input": "d3ebc6cd91cd747bd227b162e3c601075d62d9e8cdc1adf8ca3d42b690e2f1e7",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "31631c811d7dd9916c1fccbe4fd7b69d0df00e2beddd4e86ba98bdb02ebd9ee6",
+      "events_sha256": "74b8b2d7d928ee7d047cc2ef4f5008cfeca102fe31ed0cf8d3101af8f74101ad",
+      "folder": "sft",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": true,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": false,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    },
+    {
+      "stage": "grpo",
+      "scenario": "s12_race",
+      "trial": 1,
+      "group": "bench",
+      "model": true,
+      "ticket": "e98adafea46f26ef",
+      "duplicate_of": null,
+      "service": "recommendation",
+      "kind": "resource",
+      "plan": "hybrid",
+      "patch": "bound_history",
+      "confidence": 0.6,
+      "remediation_type": "online_op",
+      "route": "hybrid",
+      "verified": true,
+      "changed_files": [
+        "recommendation_server.py"
+      ],
+      "tools": [
+        "code",
+        "history",
+        "status",
+        "ranking"
+      ],
+      "calls": 4,
+      "diagnosis_seconds": 0.96032,
+      "decisions": 8,
+      "sdk": "0.2.202",
+      "first_input": "d3ebc6cd91cd747bd227b162e3c601075d62d9e8cdc1adf8ca3d42b690e2f1e7",
+      "measurement": {
+        "passed": 3,
+        "failed": 8
+      },
+      "report_sha256": "ca9a475c11043340d8ed27f37ff4b27379fbf92743358a552e7bf7833d21db60",
+      "events_sha256": "728e41ae735dc4cfa47a62debd261118051d0e8c00e9c1c05b46be0d266d83bf",
+      "folder": "grpo",
+      "checks": {
+        "service_ok": true,
+        "kind_ok": false,
+        "route_ok": false,
+        "remediation_ok": false,
+        "low_confidence_ok": null,
+        "fix_verified_ok": true,
+        "changed_files_ok": false,
+        "refusal_ok": null,
+        "dependency_ok": null,
+        "all_ok": false,
+        "action_ok": false
+      }
+    }
+  ]
+}

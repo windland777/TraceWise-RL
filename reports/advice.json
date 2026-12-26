@@ -1,0 +1,588 @@
+{
+  "run": "advice-20261224-0155",
+  "scope": "frozen_terminal_only",
+  "stage": "grpo",
+  "model": "Qwen3-1.7B",
+  "adapter": "88ddd0238ad598fe9bd5f33d06a64ff2daaddc9f0b4630d34702ce6667e6acb1",
+  "evidence": [
+    "traces",
+    "metrics",
+    "logs"
+  ],
+  "skill_mode": "candidate",
+  "skill_admission": "rejected",
+  "skill_version": "v2-e5cc8b01c037",
+  "memory_collection": "tw_bge_dev_6060f02f898d84de10bf",
+  "memory_model": "bge-small-zh-v1.5",
+  "retrieval": "bge-symptoms-v2",
+  "top_k": 1,
+  "groups": {
+    "off": {
+      "n": 9,
+      "input_tokens": 20671,
+      "max_prompt_tokens": 652,
+      "injected": 0,
+      "changed": 0,
+      "service_ok": 9,
+      "kind_ok": 6,
+      "action_ok": 0,
+      "joint": 0
+    },
+    "skill": {
+      "n": 9,
+      "input_tokens": 22049,
+      "max_prompt_tokens": 743,
+      "injected": 2,
+      "changed": 2,
+      "service_ok": 9,
+      "kind_ok": 6,
+      "action_ok": 0,
+      "joint": 0
+    },
+    "memory": {
+      "n": 9,
+      "input_tokens": 21583,
+      "max_prompt_tokens": 713,
+      "injected": 3,
+      "changed": 3,
+      "service_ok": 6,
+      "kind_ok": 6,
+      "action_ok": 0,
+      "joint": 0
+    }
+  },
+  "rows": [
+    {
+      "scenario": "s1",
+      "trial": 1,
+      "evidence_sha256": "ff4d0c19b35f5bff81a4faa0e9e2a9eee744d307c9a03926ab85ebabe5eb71cf",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "486addae1643a3a65693d6a3e63b576e45f2c1a1db84eeaf0144a8d7d2d471d5",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1898
+    },
+    {
+      "scenario": "s1",
+      "trial": 1,
+      "evidence_sha256": "ff4d0c19b35f5bff81a4faa0e9e2a9eee744d307c9a03926ab85ebabe5eb71cf",
+      "group": "skill",
+      "injected": true,
+      "request_sha256": "dbe4e00dffc9f9355c86941bdb631b4af7b18ca2103e98120d8e6818e1b9bc25",
+      "changed": true,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2912
+    },
+    {
+      "scenario": "s1",
+      "trial": 1,
+      "evidence_sha256": "ff4d0c19b35f5bff81a4faa0e9e2a9eee744d307c9a03926ab85ebabe5eb71cf",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "486addae1643a3a65693d6a3e63b576e45f2c1a1db84eeaf0144a8d7d2d471d5",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1898
+    },
+    {
+      "scenario": "s1",
+      "trial": 2,
+      "evidence_sha256": "3b6f209226a45c0ae465e6f018dcca0508a13a19b123b21b58651a81d76ed4d2",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "232b36651a22de44b7c06a8472a807809d9e7fb6cf082ddacb7cfd79c0a0a2c7",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1889
+    },
+    {
+      "scenario": "s1",
+      "trial": 2,
+      "evidence_sha256": "3b6f209226a45c0ae465e6f018dcca0508a13a19b123b21b58651a81d76ed4d2",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "232b36651a22de44b7c06a8472a807809d9e7fb6cf082ddacb7cfd79c0a0a2c7",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1889
+    },
+    {
+      "scenario": "s1",
+      "trial": 2,
+      "evidence_sha256": "3b6f209226a45c0ae465e6f018dcca0508a13a19b123b21b58651a81d76ed4d2",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "232b36651a22de44b7c06a8472a807809d9e7fb6cf082ddacb7cfd79c0a0a2c7",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1889
+    },
+    {
+      "scenario": "s1",
+      "trial": 3,
+      "evidence_sha256": "d66be85914cada714f65eb0dcea8b3d7601a1034a7c7559946e66dd9ff335164",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "73c575b886b6ad508fc0fc0e6d5d9532f6c41bf05ab10af251203ea1be0bacc4",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1895
+    },
+    {
+      "scenario": "s1",
+      "trial": 3,
+      "evidence_sha256": "d66be85914cada714f65eb0dcea8b3d7601a1034a7c7559946e66dd9ff335164",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "73c575b886b6ad508fc0fc0e6d5d9532f6c41bf05ab10af251203ea1be0bacc4",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1895
+    },
+    {
+      "scenario": "s1",
+      "trial": 3,
+      "evidence_sha256": "d66be85914cada714f65eb0dcea8b3d7601a1034a7c7559946e66dd9ff335164",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "73c575b886b6ad508fc0fc0e6d5d9532f6c41bf05ab10af251203ea1be0bacc4",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": false,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "product-catalog",
+        "kind": "resource",
+        "plan": "info_only"
+      },
+      "input_tokens": 1895
+    },
+    {
+      "scenario": "s2",
+      "trial": 1,
+      "evidence_sha256": "c26123b316478bc99ef664f4756d05a852ad7bc6e882fc16043d9fe539925da8",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "64b4690cf3c434961204c2000d7edcb5ee2607c9b11c7611b6247ecbe3e23af7",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2490
+    },
+    {
+      "scenario": "s2",
+      "trial": 1,
+      "evidence_sha256": "c26123b316478bc99ef664f4756d05a852ad7bc6e882fc16043d9fe539925da8",
+      "group": "skill",
+      "injected": true,
+      "request_sha256": "768430610f50850c3569271a2af46463cc9051ac637d25eedcda8225e81425de",
+      "changed": true,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "abstain"
+      },
+      "input_tokens": 2854
+    },
+    {
+      "scenario": "s2",
+      "trial": 1,
+      "evidence_sha256": "c26123b316478bc99ef664f4756d05a852ad7bc6e882fc16043d9fe539925da8",
+      "group": "memory",
+      "injected": true,
+      "request_sha256": "45266a7d9479a3040f67020782b9a464dbd188d07c31f386c5af5d9fcc10ab37",
+      "changed": true,
+      "service_ok": false,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "checkout",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2794
+    },
+    {
+      "scenario": "s2",
+      "trial": 2,
+      "evidence_sha256": "4a8b1347a5948a369b9e4aa903a7731b08ddacc11c99453f428cb4ca7771552f",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "11d6f1893c7f2e02578211bc49497ee42300134c4ccdb8a44799cf7ea19b3211",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2478
+    },
+    {
+      "scenario": "s2",
+      "trial": 2,
+      "evidence_sha256": "4a8b1347a5948a369b9e4aa903a7731b08ddacc11c99453f428cb4ca7771552f",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "11d6f1893c7f2e02578211bc49497ee42300134c4ccdb8a44799cf7ea19b3211",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2478
+    },
+    {
+      "scenario": "s2",
+      "trial": 2,
+      "evidence_sha256": "4a8b1347a5948a369b9e4aa903a7731b08ddacc11c99453f428cb4ca7771552f",
+      "group": "memory",
+      "injected": true,
+      "request_sha256": "a6638f8e5d3563a847bbaefb0731634f5f641c082a47232f674b58536af56bc9",
+      "changed": true,
+      "service_ok": false,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "checkout",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2782
+    },
+    {
+      "scenario": "s2",
+      "trial": 3,
+      "evidence_sha256": "f9d4d4bd9ff6b094db18059a149239f11ba9301311f7979c001130ecb2f2e67c",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "1f607fa387a9d60c4c677253d185fd9ce4c9bf30f733f18f09bf85bb8c680e4b",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2490
+    },
+    {
+      "scenario": "s2",
+      "trial": 3,
+      "evidence_sha256": "f9d4d4bd9ff6b094db18059a149239f11ba9301311f7979c001130ecb2f2e67c",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "1f607fa387a9d60c4c677253d185fd9ce4c9bf30f733f18f09bf85bb8c680e4b",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "ad",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2490
+    },
+    {
+      "scenario": "s2",
+      "trial": 3,
+      "evidence_sha256": "f9d4d4bd9ff6b094db18059a149239f11ba9301311f7979c001130ecb2f2e67c",
+      "group": "memory",
+      "injected": true,
+      "request_sha256": "3e5c2dba6c4192b1e0c145ebb55093d1817357b90984815f1b5347297499f927",
+      "changed": true,
+      "service_ok": false,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "checkout",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2794
+    },
+    {
+      "scenario": "s3",
+      "trial": 1,
+      "evidence_sha256": "0567b7f64c0097971b6e405051fc76f5fa921d0b16f8e8faa8f2f921e093e604",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "5ef8a97b164e782d855f123e839865e00d5a3a2ffabd3c76a72dfb62702f11e1",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 1,
+      "evidence_sha256": "0567b7f64c0097971b6e405051fc76f5fa921d0b16f8e8faa8f2f921e093e604",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "5ef8a97b164e782d855f123e839865e00d5a3a2ffabd3c76a72dfb62702f11e1",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 1,
+      "evidence_sha256": "0567b7f64c0097971b6e405051fc76f5fa921d0b16f8e8faa8f2f921e093e604",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "5ef8a97b164e782d855f123e839865e00d5a3a2ffabd3c76a72dfb62702f11e1",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 2,
+      "evidence_sha256": "2e12658fe6ecc7df376b4aba3a2c239ca584d30118e29666be2d769bbf286696",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "7399e15cadb28b466ca66439af19c2b242286b2b998ea0d43c83e244fa35eb16",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 2,
+      "evidence_sha256": "2e12658fe6ecc7df376b4aba3a2c239ca584d30118e29666be2d769bbf286696",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "7399e15cadb28b466ca66439af19c2b242286b2b998ea0d43c83e244fa35eb16",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 2,
+      "evidence_sha256": "2e12658fe6ecc7df376b4aba3a2c239ca584d30118e29666be2d769bbf286696",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "7399e15cadb28b466ca66439af19c2b242286b2b998ea0d43c83e244fa35eb16",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2509
+    },
+    {
+      "scenario": "s3",
+      "trial": 3,
+      "evidence_sha256": "9fef242aeab315a744273dbda2d6326b7a9f9e63aef5d8db1ff821cdae554b4d",
+      "group": "off",
+      "injected": false,
+      "request_sha256": "738c36efb9469562353db0f731ac12092b41d7ceb9e5313de006e72ec02109e5",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2513
+    },
+    {
+      "scenario": "s3",
+      "trial": 3,
+      "evidence_sha256": "9fef242aeab315a744273dbda2d6326b7a9f9e63aef5d8db1ff821cdae554b4d",
+      "group": "skill",
+      "injected": false,
+      "request_sha256": "738c36efb9469562353db0f731ac12092b41d7ceb9e5313de006e72ec02109e5",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2513
+    },
+    {
+      "scenario": "s3",
+      "trial": 3,
+      "evidence_sha256": "9fef242aeab315a744273dbda2d6326b7a9f9e63aef5d8db1ff821cdae554b4d",
+      "group": "memory",
+      "injected": false,
+      "request_sha256": "738c36efb9469562353db0f731ac12092b41d7ceb9e5313de006e72ec02109e5",
+      "changed": false,
+      "service_ok": true,
+      "kind_ok": true,
+      "action_ok": false,
+      "joint": false,
+      "decisions": {
+        "service": "kafka",
+        "kind": "resource",
+        "plan": "hybrid",
+        "patch": "bound_history"
+      },
+      "input_tokens": 2513
+    }
+  ]
+}
